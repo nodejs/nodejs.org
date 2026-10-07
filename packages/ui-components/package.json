@@ -45,7 +45,7 @@
     "storybook": "storybook dev -p 6006 --quiet",
     "storybook:build": "storybook build --quiet --webpack-stats-json",
     "test": "node --run test:unit",
-    "test:unit": "node --conditions=source --experimental-test-coverage --test-coverage-exclude=**/*.test.* --enable-source-maps --import=global-jsdom/register --import=tsx --import=../../tests/setup.mjs --test **/*.test.*",
+    "test:unit": "node --conditions=source --experimental-test-coverage --test-coverage-exclude=\"**/{tests,__tests__}/**\" --enable-source-maps --import=global-jsdom/register --import=tsx --import=../../tests/setup.mjs --test \"**/*.test.{js,jsx,ts,tsx,mjs}\"",
     "test:unit:watch": "node --run test:unit -- --watch"
   },
   "dependencies": {
