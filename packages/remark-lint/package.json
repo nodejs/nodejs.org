@@ -18,7 +18,7 @@
     "lint:js": "eslint \"**/*.mjs\"",
     "lint:js:fix": "node --run lint:js -- --fix",
     "test": "node --run test:unit",
-    "test:unit": "cross-env NODE_NO_WARNINGS=1 node --experimental-test-coverage --test \"**/*.test.mjs\""
+    "test:unit": "cross-env NODE_NO_WARNINGS=1 node --experimental-test-coverage --test-coverage-exclude=\"**/{tests,__tests__}/**\" --test \"**/*.test.mjs\""
   },
   "dependencies": {
     "@doc-kit/core": "^1.3.1",
