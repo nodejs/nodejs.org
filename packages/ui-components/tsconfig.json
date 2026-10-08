@@ -9,6 +9,7 @@
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
+    "allowArbitraryExtensions": true,
     "customConditions": ["default"],
     "resolveJsonModule": true,
     "isolatedModules": true,

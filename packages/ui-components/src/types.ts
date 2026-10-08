@@ -1,3 +1,10 @@
+/**
+ * Imports global type definitions (shims) for CSS files.
+ * Required so they are included in the public package types ("types": "./dist/types.d.ts").
+ * This ensures consumer apps can properly resolve style imports.
+ */
+import './styles/index.d.css.ts';
+
 import type {
   SVGProps,
   AnchorHTMLAttributes,

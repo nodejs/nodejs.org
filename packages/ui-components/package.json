@@ -2,6 +2,7 @@
   "name": "@node-core/ui-components",
   "version": "1.9.0",
   "type": "module",
+  "types": "./dist/types.d.ts",
   "exports": {
     "./*": {
       "types": [
@@ -32,6 +33,7 @@
   },
   "scripts": {
     "build": "node --run build:ts && node --run build:css",
+    "postbuild": "node ../../scripts/copy-d-css.ts",
     "build:css": "postcss --dir dist --base src \"src/**/*.module.css\" src/styles/index.css",
     "build:ts": "tsc",
     "build:watch": "concurrently -k \"node --run build:ts -- --watch\" \"node --run build:css -- --watch\"",
