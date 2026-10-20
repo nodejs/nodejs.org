@@ -1,6 +1,7 @@
 'use strict';
-import platformConfig from '#platform/next.config.mjs';
 import createNextIntlPlugin from 'next-intl/plugin';
+
+import platformConfig from '#platform/next.config.mjs';
 
 import { BASE_PATH, ENABLE_STATIC_EXPORT } from './next.constants.mjs';
 import { redirects, rewrites } from './next.rewrites.mjs';
