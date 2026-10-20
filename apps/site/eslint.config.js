@@ -1,10 +1,12 @@
 import eslintReact from '@eslint-react/eslint-plugin';
 import next from '@next/eslint-plugin-next';
+import { defineConfig } from 'eslint/config';
 import * as mdx from 'eslint-plugin-mdx';
 
 import baseConfig from '../../eslint.config.js';
 
-export default baseConfig.concat([
+export default defineConfig([
+  ...baseConfig,
   {
     ignores: ['pages/en/blog/**/*.{md,mdx}/**', 'public', 'next-env.d.ts'],
   },
@@ -13,27 +15,12 @@ export default baseConfig.concat([
   next.configs.recommended,
   mdx.flatCodeBlocks,
 
-  // Type-checking
-  {
-    ignores: ['**/*.{md,mdx}', '**/*.{md,mdx}/**'],
-    languageOptions: {
-      parserOptions: {
-        project: './tsconfig.json',
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
-    rules: {
-      '@typescript-eslint/consistent-type-imports': 'error',
-    },
-  },
-
   {
     files: ['**/*.{md,mdx}/**'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
     },
   },
-
   {
     // TODO: Enable validate-links for translations once their routes and
     // anchors are kept in sync with the English content.
