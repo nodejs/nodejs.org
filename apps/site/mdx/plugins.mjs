@@ -1,12 +1,13 @@
 'use strict';
 
-import { shikiOptions } from '#platform/shiki.mjs';
 import rehypeShikiji from '@node-core/rehype-shiki/plugin';
 import remarkHeadings from '@vcarl/remark-headings';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import readingTime from 'remark-reading-time';
+
+import { shikiOptions } from '#platform/shiki.mjs';
 
 import remarkTableTitles from '../util/table';
 

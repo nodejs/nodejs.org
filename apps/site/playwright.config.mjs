@@ -1,5 +1,6 @@
-import platformConfig from '#platform/playwright.config.mjs';
 import { defineConfig, devices } from '@playwright/test';
+
+import platformConfig from '#platform/playwright.config.mjs';
 
 const isCI = !!process.env.CI;
 

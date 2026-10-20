@@ -4,6 +4,7 @@ This guide covers best practices for creating React components in the Node.js we
 
 ## Table of Contents
 
+- [Table of Contents](#table-of-contents)
 - [Component Architecture](#component-architecture)
 - [Component Guidelines](#component-guidelines)
   - [Framework-Agnostic Components](#framework-agnostic-components)
@@ -315,7 +316,7 @@ describe('Button Component', () => {
 
 ```tsx
 // index.stories.tsx
-import type { Meta as MetaObj, StoryObj } from '@storybook/react';
+import type { Meta as MetaObj, StoryObj } from '@storybook/react-webpack5';
 import Button from '@node-core/ui-components/Common/Button';
 
 type Story = StoryObj<typeof Button>;
