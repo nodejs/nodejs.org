@@ -2,16 +2,9 @@
   "name": "@node-core/rehype-shiki",
   "version": "1.5.2",
   "type": "module",
-  "types": "./dist/index.d.mts",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.mts",
-      "default": "./src/index.mjs"
-    },
-    "./*": {
-      "types": "./dist/*.d.mts",
-      "default": "./src/*.mjs"
-    },
+    ".": "./src/index.mjs",
+    "./*": "./src/*.mjs",
     "./index.css": "./src/index.css"
   },
   "repository": {
@@ -20,12 +13,8 @@
     "directory": "packages/rehype-shiki"
   },
   "scripts": {
-    "build:ts": "tsc",
-    "build": "node --run build:ts",
-    "lint": "node --run lint:js",
-    "lint:fix": "node --run lint:js:fix",
-    "lint:js": "eslint \"**/*.mjs\"",
-    "lint:js:fix": "node --run lint:js -- --fix",
+    "lint": "eslint \"**/*.mjs\"",
+    "lint:fix": "node --run lint -- --fix",
     "lint:types": "tsc --noEmit",
     "test": "node --run test:unit",
     "test:unit": "cross-env NODE_NO_WARNINGS=1 node --experimental-test-coverage --test-coverage-exclude=\"**/{tests,__tests__}/**\" --experimental-test-module-mocks --test \"**/*.test.mjs\""
@@ -45,12 +34,16 @@
     "cross-env": "catalog:"
   },
   "imports": {
-    "#rs/*": [
-      "./src/*",
-      "./src/*.mjs"
-    ]
+    "#rs/*.mjs": "./src/*.mjs"
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "files": [
+    "src",
+    "!**/__tests__",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
 }
