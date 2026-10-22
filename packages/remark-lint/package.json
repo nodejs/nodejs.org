@@ -61,5 +61,12 @@
     "dedent": "catalog:",
     "remark-parse": "^11.0.0",
     "unified": "^11.0.5"
-  }
+  },
+  "files": [
+    "src",
+    "!**/__tests__",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
 }
