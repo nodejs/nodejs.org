@@ -45,9 +45,12 @@ const nextConfig = {
   rewrites: ENABLE_STATIC_EXPORT ? undefined : rewrites,
   // This configures all Next.js redirects
   redirects: ENABLE_STATIC_EXPORT ? undefined : redirects,
-  // We don't want to run Type Checking on Production Builds
-  // as we already check it on the CI within each Pull Request
-  typescript: { ignoreBuildErrors: true },
+  typescript: {
+    // We don't want to run Type Checking on Production Builds
+    // as we already check it on the CI within each Pull Request
+    ignoreBuildErrors: true,
+    tsconfigPath: './tsconfig.src.json',
+  },
   // Enable statically typed links
   // @see https://nextjs.org/docs/app/api-reference/config/typescript#statically-typed-links
   typedRoutes: true,
