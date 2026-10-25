@@ -5,6 +5,11 @@
     "noEmit": true,
     "tsBuildInfoFile": "dist/tsconfig.test.tsbuildinfo"
   },
-  "include": ["./**/*.test.jsx", "./**/*.test.mjs", "../../tests/*.mjs"],
+  "include": [
+    "./tests/global-test.d.ts",
+    "./**/*.test.jsx",
+    "./**/*.test.mjs",
+    "../../tests/*.mjs"
+  ],
   "exclude": [".next", ".open-next"]
 }
