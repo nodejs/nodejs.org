@@ -15,7 +15,7 @@
   "scripts": {
     "lint": "eslint \"**/*.mjs\"",
     "lint:fix": "node --run lint -- --fix",
-    "lint:types": "tsc --noEmit",
+    "lint:types": "tsc --build",
     "test": "node --run test:unit",
     "test:unit": "cross-env NODE_NO_WARNINGS=1 node --experimental-test-coverage --test-coverage-exclude=\"**/{tests,__tests__}/**\" --experimental-test-module-mocks --test \"**/*.test.mjs\""
   },

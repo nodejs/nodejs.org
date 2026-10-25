@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.src.json",
+  "compilerOptions": {
+    "lib": [],
+    "types": ["node"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "noEmit": true,
+    "tsBuildInfoFile": "dist/tsconfig.node.tsbuildinfo"
+  },
+  "include": [
+    "global.d.ts",
+    "eslint.config.js",
+    ".stylelintrc.mjs",
+    "playwright.config.mjs",
+    "next.config.mjs",
+    "next.rewrites.mjs",
+    "scripts/**/*.mjs"
+  ],
+  "exclude": ["./**/*.test.*"]
+}

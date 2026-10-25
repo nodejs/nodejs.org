@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.src.json",
+  "compilerOptions": {
+    "lib": ["DOM", "esnext"],
+    "noEmit": true,
+    "tsBuildInfoFile": "dist/tsconfig.test.tsbuildinfo"
+  },
+  "include": ["./**/*.test.jsx", "./**/*.test.mjs", "../../tests/*.mjs"],
+  "exclude": [".next", ".open-next"]
+}
