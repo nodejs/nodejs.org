@@ -41,7 +41,7 @@ cache
 .prettiercache
 
 # TypeScript
-tsconfig.tsbuildinfo
+*.tsbuildinfo
 dist/
 
 # Cloudflare Build Output
