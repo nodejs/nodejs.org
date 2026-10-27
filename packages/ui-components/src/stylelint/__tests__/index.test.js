@@ -5,7 +5,7 @@ import {
   indentClassNames,
   cleanClassNames,
   applyIndentation,
-} from '../utils.mjs';
+} from '#ui/stylelint/utils.js';
 
 describe('cleanClassNames', () => {
   it('removes newlines and extra spaces', () => {
