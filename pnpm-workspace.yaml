@@ -40,6 +40,7 @@ catalog:
   # Running on the preview to incorporate https://github.com/vercel/next.js/pull/93308
   next: 16.4.6
   postcss-calc: ~11.3.0
+  publint: 0.3.25
   react: ^19.3.1
   remark-gfm: ^4.0.1
   rimraf: ^6.1.3
