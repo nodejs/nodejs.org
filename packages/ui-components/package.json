@@ -26,6 +26,29 @@
       "./src/*/index.ts"
     ]
   },
+  "imports": {
+    "#ui/*": {
+      "types": [
+        "./src/*",
+        "./src/*.tsx",
+        "./src/*/index.tsx",
+        "./src/*.ts",
+        "./src/*/index.ts"
+      ],
+      "source": [
+        "./src/*",
+        "./src/*.tsx",
+        "./src/*/index.tsx",
+        "./src/*.ts",
+        "./src/*/index.ts"
+      ],
+      "default": [
+        "./dist/*",
+        "./dist/*.js",
+        "./dist/*/index.js"
+      ]
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/nodejs/nodejs.org",
@@ -45,6 +68,8 @@
     "lint:js": "eslint \"**/*.{js,mjs,ts,tsx}\"",
     "lint:js:fix": "node --run lint:js -- --fix",
     "lint:types": "tsc --build",
+    "lint:pkg": "publint --level error",
+    "prepublishOnly": "node --run lint:pkg",
     "storybook": "cross-env NODE_NO_WARNINGS=1 storybook dev -p 6006 --quiet",
     "storybook:build": "cross-env NODE_NO_WARNINGS=1 storybook build --quiet --webpack-stats-json",
     "test": "node --run test:unit",
@@ -88,6 +113,7 @@
     "postcss-calc": "catalog:",
     "postcss-cli": "^12.0.0",
     "postcss-loader": "8.2.2",
+    "publint": "catalog:",
     "rimraf": "catalog:",
     "storybook": "~10.6.9",
     "style-loader": "4.0.0",
@@ -98,29 +124,6 @@
     "tailwindcss": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
-  },
-  "imports": {
-    "#ui/*": {
-      "types": [
-        "./src/*",
-        "./src/*.tsx",
-        "./src/*/index.tsx",
-        "./src/*.ts",
-        "./src/*/index.ts"
-      ],
-      "source": [
-        "./src/*",
-        "./src/*.tsx",
-        "./src/*/index.tsx",
-        "./src/*.ts",
-        "./src/*/index.ts"
-      ],
-      "default": [
-        "./dist/*",
-        "./dist/*.js",
-        "./dist/*/index.js"
-      ]
-    }
   },
   "files": [
     "dist/**",
