@@ -2,6 +2,11 @@
   "$schema": "https://turbo.build/schema.json",
   "extends": ["//"],
   "tasks": {
+    "lint": {
+      "dependsOn": ["lint:js", "lint:css"],
+      "inputs": ["package.json", "turbo.json"],
+      "description": "Invoked by root `lint`; run locally: `pnpm -F @node-core/ui-components turbo lint`"
+    },
     "lint:js": {
       "inputs": ["**/*.{json,mjs,js,ts,tsx}"]
     },
@@ -10,11 +15,13 @@
       "outputs": [".stylelintcache"]
     },
     "lint:fix": {
+      "dependsOn": ["lint:js:fix", "lint:css:fix"],
+      "description": "Invoked by root `lint:fix`; run locally: `pnpm turbo lint:fix`",
       "cache": false
     },
-    "lint:types": {
-      "cache": false
-    },
+    "lint:js:fix": { "cache": false },
+    "lint:css:fix": { "cache": false },
+    "lint:types": { "cache": false },
     "storybook": {
       "cache": false,
       "persistent": true
