@@ -27,6 +27,7 @@ dist
 # Storybook
 storybook-static
 build-storybook.log
+debug-storybook.log
 .nyc_output
 
 # Vercel Files
