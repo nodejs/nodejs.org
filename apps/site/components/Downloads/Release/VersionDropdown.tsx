@@ -2,15 +2,16 @@
 
 import WithNoScriptSelect from '@node-core/ui-components/Common/Select/NoScriptSelect';
 import { useLocale, useTranslations } from 'next-intl';
-import { use } from 'react';
+import { use, useEffect } from 'react';
 
 import { redirect, usePathname } from '#site/navigation.mjs';
-import { STATUS_KIND_MAP } from '#site/next.constants.mjs';
+import { STATUS_KIND_MAP, STATUS_ROUTE_MAP } from '#site/next.constants.mjs';
 import {
   ReleaseContext,
   ReleasesContext,
 } from '#site/providers/releaseProvider';
 
+import type { NodeReleaseStatus } from '#site/types';
 import type { FC } from 'react';
 
 const VersionDropdown: FC = () => {
@@ -20,28 +21,31 @@ const VersionDropdown: FC = () => {
   const locale = useLocale();
   const pathname = usePathname();
 
-  // Allows us to keep the route semantically correct to what the user should expect
-  // from the /current and non /current routes.
+  // The route a status is presented on, unless we are already on it.
+  const getRouteChange = (status: NodeReleaseStatus) => {
+    const route = STATUS_ROUTE_MAP[status];
+
+    return route === pathname ? undefined : route;
+  };
+
+  // Ensure the initial route is correct based on the release status.
+  useEffect(() => {
+    const route = getRouteChange(release.status);
+    if (route) {
+      redirect({ href: route, locale });
+    }
+    // eslint-disable-next-line @eslint-react/exhaustive-deps -- deps are correct on first render, and this should not run again.
+  }, []);
+
+  // Handle setting the new version or navigating to the correct route based on status.
   const setVersionOrNavigate = (version: string) => {
-    const release = releases.find(
+    const selectedRelease = releases.find(
       ({ versionWithPrefix }) => versionWithPrefix === version
     );
 
-    if (
-      (release?.status === 'LTS' || release?.status === 'EOL') &&
-      (pathname.includes('current') || pathname.includes('alpha'))
-    ) {
-      redirect({ href: '/download', locale });
-      return;
-    }
-
-    if (release?.status === 'Current' && !pathname.includes('current')) {
-      redirect({ href: '/download/current', locale });
-      return;
-    }
-
-    if (release?.status === 'Alpha' && !pathname.includes('alpha')) {
-      redirect({ href: '/download/alpha', locale });
+    const route = selectedRelease && getRouteChange(selectedRelease.status);
+    if (route) {
+      redirect({ href: route, locale });
       return;
     }
 
@@ -51,10 +55,13 @@ const VersionDropdown: FC = () => {
   return (
     <WithNoScriptSelect
       ariaLabel={t('layouts.download.dropdown.version')}
-      values={releases.map(({ status, versionWithPrefix }) => ({
+      values={releases.map(({ status, isMaintenance, versionWithPrefix }) => ({
         value: versionWithPrefix,
         label: versionWithPrefix,
-        badge: { label: status, kind: STATUS_KIND_MAP[status] },
+        badge: {
+          label: status,
+          kind: isMaintenance ? 'neutral' : STATUS_KIND_MAP[status],
+        },
       }))}
       defaultValue={release.versionWithPrefix}
       onChange={setVersionOrNavigate}

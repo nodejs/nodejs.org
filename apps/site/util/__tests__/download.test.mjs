@@ -10,6 +10,8 @@ import {
   PLATFORMS,
 } from '#site/util/download';
 
+import { buildReleaseArtifacts } from '../download/archive';
+
 describe('parseCompat', () => {
   it('should handle all OS, install methods, and package managers', () => {
     OPERATING_SYSTEMS.forEach(os => {
@@ -44,6 +46,39 @@ describe('parseCompat', () => {
         assert.equal(result.length, 1);
       });
     });
+  });
+
+  it('should enable x64 musl only for releases that publish the artifact', () => {
+    const platform = PLATFORMS.LINUX.find(({ value }) => value === 'x64-musl');
+    assert.ok(
+      platform,
+      'Linux x64 musl should be available as a manual option'
+    );
+
+    const cases = [
+      ['v22.23.3', false],
+      ['v22.23.2', true],
+      ['v23.11.1', true],
+      ['v24.20.0', false],
+      ['v24.19.0', true],
+      ['v25.0.0', true],
+      ['v26.8.0', false],
+      ['v26.7.0', true],
+      ['v27.0.0', false],
+      ['v27.0.0-alpha.1', false],
+    ];
+
+    for (const [version, disabled] of cases) {
+      const [result] = parseCompat([platform], {
+        os: 'LINUX',
+        installMethod: '',
+        platform: 'x64-musl',
+        version,
+        release: { status: 'LTS' },
+      });
+
+      assert.equal(result.disabled, disabled, `compatibility for ${version}`);
+    }
   });
 
   describe('extended tests', () => {
@@ -156,6 +191,35 @@ describe('parseCompat', () => {
   });
 });
 
+describe('buildReleaseArtifacts', () => {
+  it('should list x64 musl only for versions with published artifacts', () => {
+    const cases = [
+      ['v22.23.3', true],
+      ['v22.23.2', false],
+      ['v23.11.1', false],
+      ['v24.20.0', true],
+      ['v24.19.0', false],
+      ['v25.0.0', false],
+      ['v26.8.0', true],
+      ['v26.7.0', false],
+      ['v27.0.0', true],
+      ['v27.0.0-alpha.1', true],
+    ];
+
+    for (const [version, shouldInclude] of cases) {
+      const { binaries } = buildReleaseArtifacts(
+        { minorVersions: [] },
+        version
+      );
+      const artifact = binaries.find(
+        ({ fileName }) => fileName === `node-${version}-linux-x64-musl.tar.xz`
+      );
+
+      assert.equal(Boolean(artifact), shouldInclude, `artifact for ${version}`);
+    }
+  });
+});
+
 describe('nextItem', () => {
   it('should find the first valid item if current is invalid', () => {
     const items = [
@@ -170,9 +234,36 @@ describe('nextItem', () => {
 describe('INSTALL_METHODS', () => {
   it('should create icons only when an icon is configured', () => {
     const nvmMethod = INSTALL_METHODS.find(method => method.value === 'NVM');
+    const nvmWindowsMethod = INSTALL_METHODS.find(
+      method => method.value === 'NVMWINDOWS'
+    );
     const asdfMethod = INSTALL_METHODS.find(method => method.value === 'ASDF');
 
     assert.ok(nvmMethod?.iconImage);
+    assert.ok(nvmWindowsMethod?.iconImage);
     assert.equal(asdfMethod?.iconImage, undefined);
+  });
+
+  it('should disable Chocolatey for Alpha releases only', () => {
+    const choco = INSTALL_METHODS.find(method => method.value === 'CHOCO');
+    assert.ok(choco);
+
+    const cases = [
+      ['v27.0.0-alpha.0.1.0', 'Alpha', true],
+      ['v26.13.0', 'Current', false],
+      ['v24.13.0', 'LTS', false],
+      ['v18.20.0', 'EOL', false],
+    ];
+
+    for (const [version, status, disabled] of cases) {
+      const [method] = parseCompat([choco], {
+        os: 'WIN',
+        installMethod: 'CHOCO',
+        platform: 'x64',
+        version,
+        release: { status },
+      });
+      assert.equal(method.disabled, disabled, `Chocolatey with ${status}`);
+    }
   });
 });
