@@ -85,7 +85,7 @@
     "nock": "^15.0.5",
     "remark-frontmatter": "^5.0.0",
     "stylelint": "18.1.0",
-    "stylelint-config-standard": "40.0.0",
+    "stylelint-config-standard": "41.1.0",
     "stylelint-order": "8.1.2",
     "stylelint-selector-bem-pattern": "5.0.0",
     "tsx": "^4.23.15",
