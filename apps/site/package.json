@@ -84,13 +84,13 @@
     "mdast-util-from-markdown": "^2.0.3",
     "nock": "^15.0.5",
     "remark-frontmatter": "^5.0.0",
-    "stylelint": "17.16.0",
+    "stylelint": "18.1.0",
     "stylelint-config-standard": "40.0.0",
     "stylelint-order": "8.1.2",
     "stylelint-selector-bem-pattern": "5.0.0",
     "tsx": "^4.23.15",
     "typescript": "catalog:",
-    "typescript-eslint": "~8.72.0",
+    "typescript-eslint": "~8.74.0",
     "user-agent-data-types": "0.4.3"
   },
   "peerDependencies": {
