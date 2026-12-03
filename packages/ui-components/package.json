@@ -81,7 +81,7 @@
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-storybook": "10.3.3",
-    "global-jsdom": "30.0.0",
+    "global-jsdom": "31.0.0",
     "postcss-calc": "~11.2.3",
     "postcss-cli": "^12.0.0",
     "postcss-loader": "8.2.1",
