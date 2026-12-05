@@ -3,7 +3,6 @@ import BreadcrumbItem from '#ui/Common/Breadcrumbs/BreadcrumbItem';
 import type { FC } from 'react';
 
 type BreadcrumbTruncatedItemProps = {
-  /** Shown below the `sm` breakpoint only */
   mobileOnly?: boolean;
 };
 

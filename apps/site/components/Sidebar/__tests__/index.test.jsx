@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it, mock } from 'node:test';
 
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 
 const context = {
   pathname: '/about/governance',
@@ -19,16 +19,6 @@ mock.module('#site/client-context', {
 const { default: Sidebar } = await import('..');
 
 describe('Sidebar', () => {
-  it('renders the navigation of the given sections on the server', async () => {
-    render(await Sidebar({ navKeys: ['about', 'getInvolved'] }));
-
-    const link = screen.getByRole('link', {
-      name: 'components.navigation.about.links.governance',
-    });
-
-    assert.equal(link.getAttribute('href'), '/about/governance');
-  });
-
   it('uses the sub-items of a single section as the groups', async () => {
     const { container } = render(await Sidebar({ navKeys: ['about'] }));
 

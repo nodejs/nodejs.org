@@ -86,7 +86,6 @@ const Breadcrumbs: FC<BreadcrumbsProps> = ({
           <BreadcrumbHomeLink as={as} aria-label={homeLinkAriaLabel} />
         </BreadcrumbItem>
       )}
-      {/* Stands in for the hidden links, on mobile only when just mobile hides some */}
       {hiddenOnMobileCount > 0 && (
         <BreadcrumbTruncatedItem mobileOnly={hiddenCount === 0} />
       )}

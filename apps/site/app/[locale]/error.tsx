@@ -16,8 +16,7 @@ const NavBar = dynamic(() => import('#site/components/NavBar'));
 const ErrorPage: FC<{ error: Error }> = () => {
   const t = useTranslations();
 
-  // Error boundaries are Client Components, so this cannot use the layouts,
-  // whose footer is only rendered on the server
+  // The layouts cannot be used here, as their footer only renders on the server
   return (
     <>
       <NavBar />

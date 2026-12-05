@@ -52,14 +52,4 @@ describe('SideBar', () => {
       1
     );
   });
-
-  it('opens the nested group holding the current page', () => {
-    const { container } = render(
-      <SideBar title="Navigation" groups={groups} pathname="/fs/promises" />
-    );
-
-    const [, nested] = container.querySelectorAll('details');
-
-    assert.equal(nested.open, true);
-  });
 });

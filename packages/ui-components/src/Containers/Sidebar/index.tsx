@@ -50,8 +50,6 @@ const SideBar: FC<PropsWithChildren<SidebarProps>> = ({
       {children}
 
       {groups.length > 0 && (
-        // On mobile, the navigation collapses behind a disclosure. On larger
-        // screens, the disclosure is always expanded and its summary hidden.
         <details className={styles.navigation}>
           <summary>
             <span>{currentItem?.label ?? placeholder ?? title}</span>

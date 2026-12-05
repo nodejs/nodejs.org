@@ -9,8 +9,7 @@ import type {
 import type { BreadcrumbLink } from '@node-core/ui-components/Common/Breadcrumbs';
 import type { HTMLAttributeAnchorTarget } from 'react';
 
-// Both `useTranslations` and `getTranslations` return a function of this shape
-export type Translator = (key: IntlMessageKeys) => string;
+type Translator = (key: IntlMessageKeys) => string;
 
 export type NavigationItem = {
   key: string;

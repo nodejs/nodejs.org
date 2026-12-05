@@ -7,7 +7,6 @@ const subscribe = (callback: () => void) => {
   return () => window.removeEventListener('storage', callback);
 };
 
-// The storage cannot be read while rendering on the server and hydrating
 const getServerSnapshot = () => undefined;
 
 const useLocalStorage = (key: string) => {

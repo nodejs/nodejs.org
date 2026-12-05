@@ -8,7 +8,6 @@ import Avatars from './Avatars';
 type AvatarGroupProps = Omit<ComponentProps<typeof Avatars>, 'avatars'> &
   AuthorProps;
 
-// Resolves the authors on the server, so `authors.json` stays there
 const AvatarGroup: FC<AvatarGroupProps> = ({
   usernames,
   names,

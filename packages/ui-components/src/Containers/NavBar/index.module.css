@@ -55,7 +55,6 @@
       @apply hidden;
     }
 
-    /* Swap the toggler's icon while the menu is open */
     &:has(.sidebarItemToggler:checked) {
       .showIcon {
         @apply hidden;
