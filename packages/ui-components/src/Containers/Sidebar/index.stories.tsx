@@ -76,7 +76,6 @@ const args = {
     },
   ],
   title: 'Sidebar',
-  onSelect: console.log,
   pathname: '/item1',
 };
 

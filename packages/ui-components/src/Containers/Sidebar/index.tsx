@@ -1,4 +1,5 @@
-import WithNoScriptSelect from '#ui/Common/Select/NoScriptSelect';
+import { ChevronDownIcon } from '@heroicons/react/24/outline';
+
 import SidebarGroup from '#ui/Containers/Sidebar/SidebarGroup';
 
 import type { FormattedMessage, LinkLike } from '#ui/types';
@@ -26,59 +27,48 @@ type SidebarProps = {
   >;
   pathname?: string;
   title: string;
-  onSelect: (value: string) => void;
   as?: LinkLike;
   placeholder?: string;
-  ref: RefObject<HTMLElement | null>;
+  ref?: RefObject<HTMLElement | null>;
 };
 
 const SideBar: FC<PropsWithChildren<SidebarProps>> = ({
   groups,
   pathname,
   title,
-  onSelect,
   as,
   children,
   placeholder,
   ...props
 }) => {
-  const selectItems = groups.map(({ items, groupName }) => ({
-    label: groupName,
-    items: flattenItems(items as Array<SidebarItemType>).map(
-      ({ label, link }) => ({ value: link, label })
-    ),
-  }));
-
-  const currentItem = selectItems
-    .flatMap(item => item.items)
-    .find(item => pathname === item.value);
+  const currentItem = groups
+    .flatMap(({ items }) => flattenItems(items as Array<SidebarItemType>))
+    .find(item => pathname === item.link);
 
   return (
     <aside {...props} className={styles.wrapper}>
       {children}
 
-      {selectItems.length > 0 && (
-        <WithNoScriptSelect
-          label={title}
-          values={selectItems}
-          defaultValue={currentItem?.value}
-          placeholder={placeholder}
-          onChange={onSelect}
-          className={styles.mobileSelect}
-          as={as}
-        />
-      )}
+      {groups.length > 0 && (
+        <details className={styles.navigation}>
+          <summary>
+            <span>{currentItem?.label ?? placeholder ?? title}</span>
+            <ChevronDownIcon />
+          </summary>
 
-      {groups.map(({ groupName, items }) => (
-        <SidebarGroup
-          key={groupName.toString()}
-          groupName={groupName}
-          items={items}
-          pathname={pathname}
-          as={as}
-          className={styles.navigation}
-        />
-      ))}
+          <div className={styles.groups}>
+            {groups.map(({ groupName, items }) => (
+              <SidebarGroup
+                key={groupName.toString()}
+                groupName={groupName}
+                items={items}
+                pathname={pathname}
+                as={as}
+              />
+            ))}
+          </div>
+        </details>
+      )}
     </aside>
   );
 };
