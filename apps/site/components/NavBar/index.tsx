@@ -1,11 +1,10 @@
-import LanguageDropdown from '@node-core/ui-components/Common/LanguageDropDown';
 import SkipToContentButton from '@node-core/ui-components/Common/SkipToContentButton';
 import NavBarContainer from '@node-core/ui-components/Containers/NavBar';
 // TODO(@AvivKeller): I don't like that we are importing styles from another module
 import styles from '@node-core/ui-components/Containers/NavBar/index.module.css';
 import GitHubIcon from '@node-core/ui-components/Icons/Social/GitHub';
 import { availableLocales } from '@node-core/website-i18n';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { getClientContext } from '#site/client-context';
 import Link from '#site/components/Link';
@@ -16,11 +15,13 @@ import { getTopNavigation } from '#site/util/navigation';
 
 import type { FC } from 'react';
 
+import LanguageDropdown from './LanguageDropdown';
 import ThemeToggle from './ThemeToggle';
 
-const NavBar: FC = async () => {
-  const t = await getTranslations();
-  const locale = await getLocale();
+// Not async, so that the error page, a Client Component, can render it too
+const NavBar: FC = () => {
+  const t = useTranslations();
+  const locale = useLocale();
   const { pathname } = getClientContext();
 
   return (
@@ -59,9 +60,6 @@ const NavBar: FC = async () => {
         />
 
         <LanguageDropdown
-          // Pages without a context (as the Not Found page) switch to the home page
-          href={pathname || '/'}
-          as={Link}
           availableLanguages={availableLocales}
           currentLanguage={locale}
           ariaLabel={t('components.common.languageDropdown.label')}

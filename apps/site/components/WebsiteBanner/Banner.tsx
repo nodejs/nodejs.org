@@ -13,7 +13,9 @@ import type { FC } from 'react';
 
 const STORAGE_KEY = 'banner-dismissal';
 
-const Banner: FC<{ banner: WebsiteBanner }> = ({ banner }) => {
+type BannerProps = { banner: WebsiteBanner };
+
+const Banner: FC<BannerProps> = ({ banner }) => {
   const t = useTranslations();
 
   const [dismissed, setDismissed] = useLocalStorage(STORAGE_KEY);

@@ -35,17 +35,29 @@
       dark:bg-neutral-950;
 
     > summary {
-      @apply gap-2
+      @apply flex
+        cursor-pointer
+        list-none
+        items-center
+        justify-between
+        gap-2
         px-3.5
         py-2.5
         text-base
         font-medium
         text-neutral-900
+        select-none
         dark:text-white;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
 
       svg {
         @apply size-5
+          shrink-0
           text-neutral-600
+          motion-safe:transition-transform
           dark:text-neutral-400;
       }
     }
@@ -54,6 +66,10 @@
       @apply border-b
         border-neutral-200
         dark:border-neutral-800;
+
+      svg {
+        @apply rotate-180;
+      }
     }
 
     /*

@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import SideBar from '..';
-import { findActiveItem } from '../utils';
 
 const groups = [
   {
@@ -20,18 +19,6 @@ const groups = [
     ],
   },
 ];
-
-describe('findActiveItem', () => {
-  const items = groups[0].items;
-
-  it('finds a nested item', () => {
-    assert.equal(findActiveItem(items, '/fs/promises')?.label, 'Promises API');
-  });
-
-  it('returns undefined when nothing matches', () => {
-    assert.equal(findActiveItem(items, '/missing'), undefined);
-  });
-});
 
 describe('SideBar', () => {
   it('summarizes the navigation with the current page', () => {

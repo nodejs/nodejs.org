@@ -9,7 +9,9 @@ import type { FC } from 'react';
 
 import styles from './index.module.css';
 
-const CarbonSidebar: FC<{ layout?: Layouts }> = ({ layout }) => {
+type CarbonSidebarProps = { layout?: Layouts };
+
+const CarbonSidebar: FC<CarbonSidebarProps> = ({ layout }) => {
   // Must match where each layout's grid gives the MetaBar a right-hand column
   const media =
     layout === 'blog-post' ? '(min-width: 896px)' : '(min-width: 1280px)';
