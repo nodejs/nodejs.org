@@ -4,9 +4,9 @@ import { compile as mdxCompile } from '@mdx-js/mdx';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
 import { matter } from 'vfile-matter';
 
-import { rehypePlugins, remarkPlugins } from './plugins.mjs';
 import { createGitHubSlugger } from '../util/github';
 import createInterpreter from '../util/interpreter';
+import { rehypePlugins, remarkPlugins } from './plugins.mjs';
 
 // Defines a JSX Fragment and JSX Runtime for the MDX Compiler
 const reactRuntime = { Fragment, jsx, jsxs };
