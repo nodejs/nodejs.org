@@ -8,6 +8,7 @@ import { siteConfig } from '#site/next.json.mjs';
 import type { BlogPostsRSC } from '#site/types';
 import type { FeedOptions } from 'feed';
 
+import { mapAuthorToCardAuthors } from './author';
 import { getBlogPosts } from './blog';
 
 // This is the Base URL for the Node.js Website
@@ -42,6 +43,11 @@ export const generateWebsiteFeeds = ({ posts }: BlogPostsRSC) => {
         .map(post => {
           const date = new Date(post.date);
           const time = date.getTime();
+          const authors = mapAuthorToCardAuthors(post.author ?? '').map(
+            name => ({
+              name,
+            })
+          );
 
           return {
             title: post.title,
@@ -51,11 +57,32 @@ export const generateWebsiteFeeds = ({ posts }: BlogPostsRSC) => {
               time > guidTimestampStartDate
                 ? `${post.slug}?${date.getTime()}`
                 : post.slug,
-            author: [{ name: post.author }],
+            author: authors.length ? authors : undefined,
           };
         });
 
       blogFeedEntries.forEach(entry => feed.addItem(entry));
+
+      const rss2 = feed.rss2;
+      feed.rss2 = () =>
+        rss2.call({
+          ...feed,
+          items: feed.items.map(({ author, ...entry }) => ({
+            ...entry,
+            extensions: author
+              ? [
+                  {
+                    name: '_attributes',
+                    objects: { 'xmlns:dc': 'http://purl.org/dc/elements/1.1/' },
+                  },
+                  {
+                    name: 'dc:creator',
+                    objects: author.map(({ name }) => ({ _text: name })),
+                  },
+                ]
+              : [],
+          })),
+        });
 
       return [file, feed];
     }
