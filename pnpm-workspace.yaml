@@ -11,6 +11,11 @@ allowBuilds:
   unrs-resolver: true
   workerd: true
 
+overrides:
+  # @node-minify/terser (via @opennextjs/aws) pins terser 5.46.0, which is
+  # affected by GHSA-6jpm-p5cq-9q44
+  '@node-minify/terser>terser': ^5.51.3
+
 catalog:
   '@playwright/test': ^1.65.1
   '@types/node': ^24.19.2
