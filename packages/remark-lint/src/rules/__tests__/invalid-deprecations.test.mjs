@@ -2,8 +2,8 @@ import { describe, it } from 'node:test';
 
 import dedent from 'dedent';
 
-import { testRule } from './utils.mjs';
 import invalidDeprecations from '../invalid-deprecations.mjs';
+import { testRule } from './utils.mjs';
 
 const TYPE = 'Type: [...]';
 const CHANGES = dedent`
