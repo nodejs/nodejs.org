@@ -16,8 +16,8 @@ import Link from '#site/components/Link';
 import Search from '#site/components/Search';
 import SiteLogo from '#site/components/SiteLogo';
 import WebsiteBanner from '#site/components/WebsiteBanner';
-import useSiteNavigation from '#site/hooks/useSiteNavigation';
 import { useRouter, usePathname } from '#site/navigation.mjs';
+import { getTopNavigation } from '#site/util/navigation';
 
 import type { Theme } from '@node-core/ui-components/Common/ThemeToggle';
 import type { SimpleLocaleConfig } from '@node-core/ui-components/types';
@@ -34,7 +34,6 @@ const ThemeToggle = dynamic(
 );
 
 const NavBar: FC = () => {
-  const { navigationItems } = useSiteNavigation();
   const { theme, setTheme } = useTheme();
   const { replace } = useRouter();
   const pathname = usePathname();
@@ -54,8 +53,8 @@ const NavBar: FC = () => {
       <WebsiteBanner section="index" />
 
       <NavBarContainer
-        navItems={navigationItems.map(
-          ([, { label, link, target, accent }]) => ({
+        navItems={getTopNavigation(t).map(
+          ({ label, link, target, accent }) => ({
             link,
             text: label,
             target,
