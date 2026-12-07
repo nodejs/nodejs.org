@@ -8,10 +8,15 @@
       "description": "Invoked by root `lint`; run locally: `pnpm -F @node-core/ui-components turbo lint`"
     },
     "lint:js": {
-      "inputs": ["**/*.{json,mjs,js,ts,tsx}"]
+      "inputs": [
+        "**/*.{js,jsx,ts,tsx}",
+        "!{node_modules,dist,storybook-static}/**",
+        "package.json",
+        "tsconfig*.json"
+      ]
     },
     "lint:css": {
-      "inputs": ["**/*.css"],
+      "inputs": ["**/*.css", "!{node_modules,dist,storybook-static}/**"],
       "outputs": [".stylelintcache"]
     },
     "lint:fix": {
@@ -27,11 +32,19 @@
       "persistent": true
     },
     "storybook:build": {
-      "inputs": ["**/*.{ts,tsx,mjs,css,json}"],
+      "inputs": [
+        "**/*.{ts,tsx,js,jsx,css,json,html,svg}",
+        "!{node_modules,dist,storybook-static}/**",
+        ".postcssrc.json"
+      ],
       "outputs": ["storybook-static/**"]
     },
     "test:unit": {
-      "inputs": ["**/*.{ts,tsx,mjs}"]
+      "inputs": [
+        "**/*.{ts,tsx,js,jsx,css,json}",
+        "!{node_modules,dist,storybook-static}/**",
+        "../../tests/setup.mjs"
+      ]
     }
   }
 }
