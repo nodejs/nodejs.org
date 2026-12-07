@@ -20,6 +20,7 @@
     "dev": "turbo dev",
     "format": "turbo //#prettier:fix prettier:fix lint:fix",
     "lint": "turbo lint",
+    "lint:catalog": "node scripts/check-catalog.mjs",
     "lint:fix": "turbo lint:fix",
     "lint:i18n": "eloqnt lint",
     "lint:staged": "lint-staged",

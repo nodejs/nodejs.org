@@ -48,6 +48,12 @@ The workspace sets `catalogMode: strict`, which changes how `pnpm add` and `pnpm
 
 Strict mode does not check hand-edited `package.json` files: `pnpm install` accepts a literal range for a dependency that has a catalog entry. When you add a dependency to a second package by hand, move it into the catalog and reference it with `catalog:` in both packages.
 
+`node --run lint:catalog` checks this, and runs in CI with the other lint tasks. It fails when:
+
+- a dependency used by more than one workspace package has a literal range instead of `catalog:`
+- a package references `catalog:` for a dependency that has no catalog entry
+- a catalog entry is not used by any package
+
 ### About manual updates
 
 This document intends to outline the strategy we have when adding dependencies. We also recommend that Team members only add new dependencies when explicitly needed. The more dependencies, the harder it gets to review and understand the complexity of the Website Application. You can avoid adding new dependencies if possible.
