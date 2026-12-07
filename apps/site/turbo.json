@@ -25,11 +25,11 @@
     "build": {
       "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "inputs": [
-        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx}",
+        "{app,components,hooks,layouts,middlewares,pages,providers,types,util}/**/*.{js,jsx,ts,tsx}",
         "{app,components,layouts,pages,styles}/**/*.css",
-        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{next-data,scripts}/**/*.{js,mjs,ts,json}",
         "{app,pages}/**/*.{mdx,md}",
-        "*.{md,mdx,json,ts,tsx,mjs,yml}"
+        "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": [".next/**", "!.next/cache/**"],
       "env": [
@@ -69,14 +69,15 @@
       ]
     },
     "deploy": {
+      "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "inputs": [
-        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx}",
+        "{app,components,hooks,layouts,middlewares,pages,providers,types,util}/**/*.{js,jsx,ts,tsx}",
         "{app,components,layouts,pages,styles}/**/*.css",
-        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{next-data,scripts}/**/*.{js,mjs,ts,json}",
         "{app,pages}/**/*.{mdx,md}",
-        "*.{md,mdx,json,ts,tsx,mjs,yml}"
+        "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
-      "outputs": [".next/**", "!.next/cache/**"],
+      "outputs": ["build/**"],
       "env": [
         "VERCEL",
         "VERCEL_URL",
@@ -100,18 +101,18 @@
     },
     "lint:js": {
       "inputs": [
-        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx,mjs}",
-        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{app,components,hooks,layouts,middlewares,pages,providers,tests,types,util}/**/*.{js,jsx,ts,tsx,mjs}",
+        "{next-data,scripts}/**/*.{js,mjs,ts,json}",
         "public/**/*.{ts,js,json}",
-        "*.{json,ts,tsx}"
+        "*.{json,ts,tsx,js,mjs}"
       ]
     },
     "lint:css": {
-      "inputs": ["{app,components,layouts,pages,styles}/**/*.css"],
+      "inputs": ["**/*.css", "!{node_modules,.next,build}/**", ".stylelint*"],
       "outputs": [".stylelintcache"]
     },
     "lint:md": {
-      "inputs": ["{app,pages}/**/*.{md,mdx}", "*.{md,mdx}"],
+      "inputs": ["**/*.{md,mdx}", "!{node_modules,.next,build}/**"],
       "outputs": [".eslintmdcache"]
     },
     "lint:fix": {
@@ -135,16 +136,19 @@
     "test:unit": {
       "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "inputs": [
-        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx,mjs}",
+        "{app,components,hooks,layouts,middlewares,pages,providers,tests,types,util}/**/*.{js,jsx,ts,tsx,mjs}",
         "{app,components,layouts,pages,styles}/**/*.css",
-        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{next-data,scripts}/**/*.{js,mjs,ts,json}",
         "{app,pages}/**/*.{mdx,md}",
-        "*.{md,mdx,json,ts,tsx,mjs,yml}"
+        "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": ["coverage/**", "junit.xml"]
     },
     "build:blog-data": {
-      "inputs": ["{pages}/**/*.{mdx,md}"],
+      "inputs": [
+        "pages/**/*.{mdx,md}",
+        "scripts/blog-data/**/*.{js,mjs,ts,json}"
+      ],
       "outputs": ["public/blog-data.json"],
       "env": [
         "VERCEL_URL",
