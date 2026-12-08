@@ -30,16 +30,11 @@ files:
         pt-BR: pt-br
         zh-CN: zh-cn
         zh-TW: zh-tw
-  - source: /apps/site/snippets/en/**/*.bash
-    translation: /apps/site/snippets/%two_letters_code%/**/%original_file_name%
-    content_segmentation: 0
-    type: txt
-    languages_mapping:
-      two_letters_code:
-        es-ES: es
-        pt-BR: pt-br
-        zh-CN: zh-cn
-        zh-TW: zh-tw
+  # NOTE: the download/install snippets (/apps/site/snippets) must NOT be
+  # uploaded to Crowdin. They are code samples: Crowdin extracts their code
+  # lines as translatable strings, forcing translators to copy code verbatim
+  # to reach 100% and occasionally corrupting translated snippets.
+  # See https://github.com/nodejs/nodejs.org/issues/9365
   - source: /packages/i18n/src/locales/en.json
     translation: /packages/i18n/src/locales/%two_letters_code%.json
     languages_mapping:
