@@ -39,7 +39,7 @@
     "hast-util-to-string": "^3.0.1",
     "shiki": "~4.6.0",
     "typescript": "catalog:",
-    "unist-util-visit": "^5.2.0"
+    "unist-util-visit": "catalog:"
   },
   "devDependencies": {
     "cross-env": "catalog:"
