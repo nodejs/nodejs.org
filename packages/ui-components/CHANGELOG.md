@@ -1,5 +1,27 @@
 # @node-core/ui-components
 
+## 1.9.0
+
+### Minor Changes
+
+- [#9297](https://github.com/nodejs/nodejs.org/pull/9297) [`bcdaee2`](https://github.com/nodejs/nodejs.org/commit/bcdaee20ecb1c72af67fd82a0601df6284ad034f) Thanks [@hrithiksaini99](https://github.com/hrithiksaini99)! - Add ghost copy button visible on hover and focus for single-line code blocks with \`no-footer\`
+
+- [#9250](https://github.com/nodejs/nodejs.org/pull/9250) [`ed83104`](https://github.com/nodejs/nodejs.org/commit/ed83104d71cbe966922f0b9e87cb9b5ecf5b4c15) Thanks [@mcollina](https://github.com/mcollina)! - Adds a footer slot to the metabar
+
+- [#9323](https://github.com/nodejs/nodejs.org/pull/9323) [`d73b195`](https://github.com/nodejs/nodejs.org/commit/d73b195a3c47c5a2bd0566171796ce6abd15c8cd) Thanks [@btea](https://github.com/btea)! - Add an optional `footer` prop to `ThemeToggle` that renders custom content (e.g. keyboard shortcut hints) at the bottom of the dropdown, below the theme options.
+
+### Patch Changes
+
+- [#9343](https://github.com/nodejs/nodejs.org/pull/9343) [`1375ec7`](https://github.com/nodejs/nodejs.org/commit/1375ec79c72993e6e54a1a7e7368b713597fa525) Thanks [@MattIPv4](https://github.com/MattIPv4)! - Skip the `Banner` animation for visitors who prefer reduced motion.
+
+- [#9343](https://github.com/nodejs/nodejs.org/pull/9343) [`1375ec7`](https://github.com/nodejs/nodejs.org/commit/1375ec79c72993e6e54a1a7e7368b713597fa525) Thanks [@MattIPv4](https://github.com/MattIPv4)! - `animate-fade-and-slide-down` now ends at the element's own padding, and also collapses its minimum height and bottom margin.
+
+- [#9343](https://github.com/nodejs/nodejs.org/pull/9343) [`1375ec7`](https://github.com/nodejs/nodejs.org/commit/1375ec79c72993e6e54a1a7e7368b713597fa525) Thanks [@MattIPv4](https://github.com/MattIPv4)! - Expose the `main` gap as `--main-gap`, and let `animate-fade-and-slide-down` collapse surrounding space via `--fade-and-slide-down-offset`.
+
+- [#9372](https://github.com/nodejs/nodejs.org/pull/9372) [`7dd1d22`](https://github.com/nodejs/nodejs.org/commit/7dd1d22ca606db2b4182a9d53b43888c5957d456) Thanks [@bmuenzenmeyer](https://github.com/bmuenzenmeyer)! - Declare dependencies shared with other workspace packages through the pnpm catalog. The published version ranges are unchanged.
+
+- [#9373](https://github.com/nodejs/nodejs.org/pull/9373) [`7ccee39`](https://github.com/nodejs/nodejs.org/commit/7ccee3989292431ccc1c967229b3647918720bb4) Thanks [@bmuenzenmeyer](https://github.com/bmuenzenmeyer)! - Use stable item values and heading text instead of array indexes as React keys in Select, StatelessSelect and TableOfContents.
+
 ## 1.8.1
 
 ### Patch Changes
