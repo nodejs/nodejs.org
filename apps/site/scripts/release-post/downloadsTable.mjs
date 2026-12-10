@@ -93,6 +93,11 @@ const resolveDownloads = version => {
       ver => ver.title !== 'macOS Apple Silicon 64-bit Binary'
     );
   }
+  if (satisfies('>= 27.0.0-alpha')) {
+    downloads = downloads.filter(
+      ver => ver.title !== 'macOS Intel 64-bit Binary'
+    );
+  }
 
   if (satisfies('< 19.9.0')) {
     downloads = downloads.filter(
