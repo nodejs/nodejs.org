@@ -1,18 +1,15 @@
-'use client';
-
 import SidebarContainer from '@node-core/ui-components/Containers/Sidebar';
-import { useTranslations } from 'next-intl';
-import { useRef } from 'react';
+import { getTranslations } from 'next-intl/server';
 
+import { getClientContext } from '#site/client-context';
 import Link from '#site/components/Link';
-import useClientContext from '#site/hooks/useClientContext';
-import useScrollToElement from '#site/hooks/useScrollToElement';
-import { usePathname } from '#site/navigation.mjs';
 import { getSideNavigation } from '#site/util/navigation';
 
 import type { NavigationKeys } from '#site/types';
 import type { NavigationItem } from '#site/util/navigation';
 import type { FC } from 'react';
+
+import ScrollRestore from './ScrollRestore';
 
 type SidebarProps = {
   navKeys: Array<NavigationKeys>;
@@ -23,15 +20,11 @@ const toGroup = ({ label, items }: NavigationItem) => ({
   items,
 });
 
-const Sidebar: FC<SidebarProps> = ({ navKeys, ...props }) => {
-  const pathname = usePathname()!;
-  const t = useTranslations();
-  const { frontmatter } = useClientContext();
-  const sidebarRef = useRef<HTMLElement>(null);
-  const sideNavigation = getSideNavigation(t, navKeys);
+const Sidebar: FC<SidebarProps> = async ({ navKeys }) => {
+  const t = await getTranslations();
+  const { frontmatter, pathname } = getClientContext();
 
-  // Preserve sidebar scroll position across navigations
-  useScrollToElement('sidebar', sidebarRef);
+  const sideNavigation = getSideNavigation(t, navKeys);
 
   // If there's only a single navigation key, use its sub-items as our navigation
   const groupItems =
@@ -39,14 +32,14 @@ const Sidebar: FC<SidebarProps> = ({ navKeys, ...props }) => {
 
   return (
     <SidebarContainer
-      ref={sidebarRef}
       groups={groupItems.map(toGroup)}
       pathname={pathname}
       title={t('components.common.sidebar.title')}
       placeholder={frontmatter?.title}
       as={Link}
-      {...props}
-    />
+    >
+      <ScrollRestore />
+    </SidebarContainer>
   );
 };
 
