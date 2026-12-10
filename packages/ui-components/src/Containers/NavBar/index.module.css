@@ -51,6 +51,20 @@
       @apply size-6;
     }
 
+    .closeIcon {
+      @apply hidden;
+    }
+
+    &:has(.sidebarItemToggler:checked) {
+      .showIcon {
+        @apply hidden;
+      }
+
+      .closeIcon {
+        @apply block;
+      }
+    }
+
     .sidebarItemToggler {
       @apply absolute
         right-4
