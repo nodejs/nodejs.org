@@ -171,5 +171,32 @@ test.describe('Node.js Website', () => {
       await mobileToggle.click();
       await expect(navLinks.first()).not.toBeVisible();
     });
+
+    test('should toggle the menu with the keyboard on small screens', async ({
+      page,
+      browserName,
+    }) => {
+      // A narrow desktop window, e.g. a split-screen browser
+      await page.setViewportSize({ width: 768, height: 900 });
+
+      const menuToggle = page.getByRole('checkbox', {
+        name: locators.mobileMenuToggleName,
+      });
+      const navLinks = page.locator(locators.navLinksLocator);
+
+      // Tab from the logo onto the menu toggle (Safari only tabs to form
+      // controls with Option+Tab by default)
+      await page.getByRole('link', { name: 'Home' }).focus();
+      await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+      await expect(menuToggle).toBeFocused();
+
+      // Toggle menu open and verify it's visible
+      await page.keyboard.press('Space');
+      await expect(navLinks.first()).toBeVisible();
+
+      // Toggle menu closed and verify it's hidden
+      await page.keyboard.press('Space');
+      await expect(navLinks.first()).not.toBeVisible();
+    });
   });
 });

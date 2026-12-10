@@ -88,7 +88,6 @@ const NavBar: FC<PropsWithChildren<NavbarProps>> = ({
           type="checkbox"
           onChange={e => setIsMenuOpen(() => e.target.checked)}
           aria-label={sidebarItemTogglerAriaLabel}
-          tabIndex={-1}
         />
         <div className={classNames(styles.main, `hidden peer-checked:flex`)}>
           {navItems && navItems.length > 0 && (
