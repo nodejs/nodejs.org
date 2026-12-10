@@ -1,5 +1,13 @@
 # @node-core/rehype-shiki
 
+## 1.5.2
+
+### Patch Changes
+
+- [#9362](https://github.com/nodejs/nodejs.org/pull/9362) [`8b1371d`](https://github.com/nodejs/nodejs.org/commit/8b1371da9ccd69da21173ee1cd64f2921c87fd99) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `shiki` and `@shikijs/*` to 4.6, and `semver` to 7.8.6.
+
+- [#9372](https://github.com/nodejs/nodejs.org/pull/9372) [`7dd1d22`](https://github.com/nodejs/nodejs.org/commit/7dd1d22ca606db2b4182a9d53b43888c5957d456) Thanks [@bmuenzenmeyer](https://github.com/bmuenzenmeyer)! - Declare dependencies shared with other workspace packages through the pnpm catalog. The published version ranges are unchanged.
+
 ## 1.5.1
 
 ### Patch Changes
