@@ -1,8 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
-
-import matter from 'gray-matter';
 
 import { BASE_URL, BASE_PATH } from '#site/next.constants.mjs';
 import { siteConfig } from '#site/next.json.mjs';
@@ -67,32 +64,22 @@ describe('generateWebsiteFeeds', () => {
     assert.equal(rss.getElementsByTagName('author').length, 0);
   });
 
-  it('keeps each author of the official Discord announcement in byline order', () => {
-    const { data } = matter(
-      readFileSync(
-        new URL(
-          '../../pages/en/blog/announcements/official-discord-launch-announcement.md',
-          import.meta.url
-        ),
-        'utf8'
-      )
-    );
-    assert.equal(data.author, 'Carl Vitullo, Claudio Wunder');
-
+  it('keeps multiple authors in byline order', () => {
+    const post = {
+      slug: '/post-1',
+      title: 'Post 1',
+      author: 'Jane Doe, John Doe',
+      date: '2025-04-18',
+      categories: ['all'],
+    };
     const feed = generateWebsiteFeeds({
-      posts: [
-        {
-          ...data,
-          slug: '/blog/announcements/official-discord-launch-announcement',
-          categories: ['all'],
-        },
-      ],
+      posts: [post],
     }).get('blog.xml');
-    const names = ['Carl Vitullo', 'Claudio Wunder'];
+    const names = ['Jane Doe', 'John Doe'];
 
     assert.deepEqual(feed.items[0].author, [
-      { name: 'Carl Vitullo' },
-      { name: 'Claudio Wunder' },
+      { name: 'Jane Doe' },
+      { name: 'John Doe' },
     ]);
 
     const rss = parseXml(feed.rss2());
@@ -116,10 +103,10 @@ describe('generateWebsiteFeeds', () => {
       names
     );
     assert.deepEqual(JSON.parse(feed.json1()).items[0], {
-      url: `${base}/blog/announcements/official-discord-launch-announcement`,
-      title: data.title,
-      date_modified: new Date(data.date).toISOString(),
-      author: { name: 'Carl Vitullo' },
+      url: `${base}${post.slug}`,
+      title: post.title,
+      date_modified: new Date(post.date).toISOString(),
+      author: { name: 'Jane Doe' },
     });
   });
 
