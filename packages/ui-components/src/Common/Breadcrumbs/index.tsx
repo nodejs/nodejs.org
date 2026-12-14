@@ -4,6 +4,7 @@ import BreadcrumbLink from '#ui/Common/Breadcrumbs/BreadcrumbLink';
 import BreadcrumbRoot from '#ui/Common/Breadcrumbs/BreadcrumbRoot';
 import BreadcrumbTruncatedItem from '#ui/Common/Breadcrumbs/BreadcrumbTruncatedItem';
 
+import type { BreadcrumbVisibility } from '#ui/Common/Breadcrumbs/BreadcrumbItem';
 import type { FormattedMessage, LinkLike } from '#ui/types';
 import type { FC } from 'react';
 
@@ -30,6 +31,27 @@ const getHiddenCount = (totalLength: number, maxLength: number) => {
   return lengthOffset < 0 ? Math.abs(lengthOffset) + 1 : 0;
 };
 
+const itemVisibility = (
+  position: number,
+  isLastItem: boolean,
+  hiddenCount: number,
+  hiddenOnMobileCount: number
+): BreadcrumbVisibility => {
+  if (isLastItem) {
+    return 'visible';
+  }
+
+  if (position <= hiddenCount) {
+    return 'hidden';
+  }
+
+  if (position <= hiddenOnMobileCount) {
+    return 'hiddenOnMobile';
+  }
+
+  return 'visible';
+};
+
 const Breadcrumbs: FC<BreadcrumbsProps> = ({
   links = [],
   maxLength = 5,
@@ -53,14 +75,15 @@ const Breadcrumbs: FC<BreadcrumbsProps> = ({
     const position = index + 1;
     const isLastItem = index === items.length - 1;
 
-    const hidden = position <= hiddenCount && !isLastItem;
-    const hiddenOnMobile = position <= hiddenOnMobileCount && !isLastItem;
-
     return (
       <BreadcrumbItem
         key={link.label.toString()}
-        hidden={hidden}
-        hiddenOnMobile={hiddenOnMobile && !hidden}
+        visibility={itemVisibility(
+          position,
+          isLastItem,
+          hiddenCount,
+          hiddenOnMobileCount
+        )}
         hideSeparator={isLastItem}
         position={position + +!hideHome}
       >
@@ -87,7 +110,9 @@ const Breadcrumbs: FC<BreadcrumbsProps> = ({
         </BreadcrumbItem>
       )}
       {hiddenOnMobileCount > 0 && (
-        <BreadcrumbTruncatedItem mobileOnly={hiddenCount === 0} />
+        <BreadcrumbTruncatedItem
+          visibility={hiddenCount === 0 ? 'mobileOnly' : 'visible'}
+        />
       )}
       {items}
     </BreadcrumbRoot>

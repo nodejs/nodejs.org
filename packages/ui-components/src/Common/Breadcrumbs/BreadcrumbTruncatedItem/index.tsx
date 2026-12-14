@@ -1,15 +1,16 @@
 import BreadcrumbItem from '#ui/Common/Breadcrumbs/BreadcrumbItem';
 
+import type { BreadcrumbVisibility } from '#ui/Common/Breadcrumbs/BreadcrumbItem';
 import type { FC } from 'react';
 
 type BreadcrumbTruncatedItemProps = {
-  mobileOnly?: boolean;
+  visibility?: Extract<BreadcrumbVisibility, 'visible' | 'mobileOnly'>;
 };
 
 const BreadcrumbTruncatedItem: FC<BreadcrumbTruncatedItemProps> = ({
-  mobileOnly = false,
+  visibility = 'visible',
 }) => (
-  <BreadcrumbItem disableMicrodata mobileOnly={mobileOnly}>
+  <BreadcrumbItem disableMicrodata visibility={visibility}>
     <button disabled>…</button>
   </BreadcrumbItem>
 );
