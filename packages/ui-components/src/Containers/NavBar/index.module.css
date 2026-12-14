@@ -58,7 +58,15 @@
         size-6
         -translate-y-[200%]
         appearance-none
-        opacity-0;
+        opacity-0
+        xl:hidden;
+    }
+
+    &:has(.sidebarItemToggler:focus-visible) .sidebarItemTogglerLabel {
+      @apply ring-brand-500
+        dark:ring-brand-400
+        rounded-sm
+        ring-2;
     }
 
     .main {
