@@ -47,7 +47,7 @@ function parseMeta(meta) {
  */
 function isCodeBlock(node) {
   return Boolean(
-    node?.tagName === 'pre' && node?.children[0].tagName === 'code'
+    node?.tagName === 'pre' && node?.children?.[0]?.tagName === 'code'
   );
 }
 
