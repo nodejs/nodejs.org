@@ -129,4 +129,6 @@ export const getPageElements = (
       ...createPaginationListItems(parsedPages.slice(lastIndex)),
     ];
   }
+
+  return createPaginationListItems(parsedPages);
 };
