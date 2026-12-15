@@ -21,6 +21,7 @@ type Navigation = {
   socialLinks: Array<{
     icon: string;
     link: string;
+    alt?: string;
   }>;
   footerLinks: Array<{
     text: string;
@@ -67,7 +68,7 @@ const Footer: FC<FooterProps> = ({
                   as={as}
                   pathname={pathname}
                 >
-                  <SocialIcon width={20} height={20} aria-label={link.link} />
+                  <SocialIcon width={20} height={20} aria-label={link.alt ?? link.icon} />
                 </NavItem>
               );
             })}
