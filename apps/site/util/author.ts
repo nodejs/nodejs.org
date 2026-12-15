@@ -53,18 +53,16 @@ export const getAuthorWithId = (usernames: Array<string>, hasUrl: boolean) => {
 
 export const getAuthorWithName = (names: Array<string>, hasUrl: boolean) => {
   const mapNameToAuthor = (username: string) => {
-    if (Object.keys(authors).includes(username)) {
-      if (username in authors) {
-        const { id, name, website } = authors[username];
+    if (username in authors) {
+      const { id, name, website } = authors[username];
 
-        return {
-          image: getGitHubAvatarUrl(id),
-          name,
-          nickname: getGitHubUsername(website) ?? name,
-          fallback: getAcronymFromString(name),
-          url: hasUrl ? website : undefined,
-        };
-      }
+      return {
+        image: getGitHubAvatarUrl(id),
+        name,
+        nickname: getGitHubUsername(website) ?? name,
+        fallback: getAcronymFromString(name),
+        url: hasUrl ? website : undefined,
+      };
     }
 
     return {

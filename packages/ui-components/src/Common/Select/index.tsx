@@ -73,7 +73,7 @@ const Select = <T extends string>({
   >;
 
   // We render the actual item slotted to fix/prevent the issue
-  // of the tirgger flashing on the initial render
+  // of the trigger flashing on the initial render
   const currentItem = useMemo(
     () =>
       mappedValues
@@ -114,7 +114,7 @@ const Select = <T extends string>({
       </SelectPrimitive.Group>
     ));
     // We explicitly want to recalculate these values only when the values themselves changed
-    // This is to prevent re-rendering and re-calcukating the values on every render
+    // This is to prevent re-rendering and recalculating the values on every render
     // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, [JSON.stringify(values)]);
 
