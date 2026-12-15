@@ -45,6 +45,7 @@ export const generateWebsiteFeeds = ({ posts }: BlogPostsRSC) => {
 
           return {
             title: post.title,
+            author: [{ name: post.author }],
             date,
             link: `${canonicalUrl}${post.slug}`,
             guid:
