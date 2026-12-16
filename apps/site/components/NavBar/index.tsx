@@ -1,48 +1,28 @@
-'use client';
-
-import LanguageDropdown from '@node-core/ui-components/Common/LanguageDropDown';
-import Skeleton from '@node-core/ui-components/Common/Skeleton';
 import SkipToContentButton from '@node-core/ui-components/Common/SkipToContentButton';
 import NavBarContainer from '@node-core/ui-components/Containers/NavBar';
 // TODO(@AvivKeller): I don't like that we are importing styles from another module
 import styles from '@node-core/ui-components/Containers/NavBar/index.module.css';
 import GitHubIcon from '@node-core/ui-components/Icons/Social/GitHub';
 import { availableLocales } from '@node-core/website-i18n';
-import dynamic from 'next/dynamic';
 import { useLocale, useTranslations } from 'next-intl';
-import { useTheme } from 'next-themes';
 
+import { getClientContext } from '#site/client-context';
 import Link from '#site/components/Link';
 import Search from '#site/components/Search';
 import SiteLogo from '#site/components/SiteLogo';
 import WebsiteBanner from '#site/components/WebsiteBanner';
-import { useRouter, usePathname } from '#site/navigation.mjs';
 import { getTopNavigation } from '#site/util/navigation';
 
-import type { Theme } from '@node-core/ui-components/Common/ThemeToggle';
-import type { SimpleLocaleConfig } from '@node-core/ui-components/types';
 import type { FC } from 'react';
 
-const ThemeToggle = dynamic(
-  () => import('@node-core/ui-components/Common/ThemeToggle'),
-  {
-    ssr: false,
-    loading: () => (
-      <Skeleton className={styles.themeToggleSkeleton} loading={true} />
-    ),
-  }
-);
+import LanguageDropdown from './LanguageDropdown';
+import ThemeToggle from './ThemeToggle';
 
+// Not async, so that the error page, a Client Component, can render it too
 const NavBar: FC = () => {
-  const { theme, setTheme } = useTheme();
-  const { replace } = useRouter();
-  const pathname = usePathname();
   const t = useTranslations();
-
   const locale = useLocale();
-
-  const changeLanguage = (locale: SimpleLocaleConfig) =>
-    replace(pathname!, { locale: locale.code });
+  const { pathname } = getClientContext();
 
   return (
     <div>
@@ -71,8 +51,6 @@ const NavBar: FC = () => {
         <Search />
 
         <ThemeToggle
-          onChange={setTheme}
-          currentTheme={(theme as Theme) ?? 'system'}
           ariaLabel={t('components.header.buttons.theme')}
           themeLabels={{
             system: t('components.header.buttons.themeSystem'),
@@ -82,7 +60,6 @@ const NavBar: FC = () => {
         />
 
         <LanguageDropdown
-          onChange={changeLanguage}
           availableLanguages={availableLocales}
           currentLanguage={locale}
           ariaLabel={t('components.common.languageDropdown.label')}
