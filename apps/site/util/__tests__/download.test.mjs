@@ -192,6 +192,27 @@ describe('parseCompat', () => {
 });
 
 describe('buildReleaseArtifacts', () => {
+  it('should list only Apple Silicon binaries for macOS starting with Node.js 27', () => {
+    for (const [version, architectures] of [
+      ['v26.0.0', ['x64', 'arm64']],
+      ['v27.0.0-alpha.0.2.0', ['arm64']],
+      ['v27.0.0', ['arm64']],
+    ]) {
+      const { binaries } = buildReleaseArtifacts(
+        { minorVersions: [] },
+        version
+      );
+
+      assert.deepEqual(
+        binaries
+          .filter(({ os }) => os === 'MAC')
+          .map(({ fileName }) => fileName),
+        architectures.map(arch => `node-${version}-darwin-${arch}.tar.gz`),
+        version
+      );
+    }
+  });
+
   it('should list x64 musl only for versions with published artifacts', () => {
     const cases = [
       ['v22.23.3', true],
