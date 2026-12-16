@@ -21,7 +21,7 @@ const Modal: FC<ModalProps> = ({
     <Dialog.Portal>
       <Dialog.Overlay className={styles.overlay}>
         <Dialog.Content className={styles.content}>
-          <Dialog.Close className={styles.close} aria-label="Close">
+          <Dialog.Close className={styles.close}>
             <XMarkIcon />
           </Dialog.Close>
 
