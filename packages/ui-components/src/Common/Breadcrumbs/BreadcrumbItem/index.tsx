@@ -5,9 +5,12 @@ import type { ComponentProps, FC, PropsWithChildren } from 'react';
 
 import styles from './index.module.css';
 
+export type BreadcrumbVisibility =
+  'visible' | 'hidden' | 'hiddenOnMobile' | 'mobileOnly';
+
 type BreadcrumbItemProps = {
   disableMicrodata?: boolean;
-  hidden?: boolean;
+  visibility?: BreadcrumbVisibility;
   hideSeparator?: boolean;
   position?: number;
 } & ComponentProps<'li'>;
@@ -15,7 +18,7 @@ type BreadcrumbItemProps = {
 const BreadcrumbItem: FC<PropsWithChildren<BreadcrumbItemProps>> = ({
   disableMicrodata,
   children,
-  hidden = false,
+  visibility = 'visible',
   hideSeparator = false,
   position,
   ...props
@@ -27,10 +30,14 @@ const BreadcrumbItem: FC<PropsWithChildren<BreadcrumbItemProps>> = ({
     itemType={!disableMicrodata ? 'https://schema.org/ListItem' : undefined}
     className={classNames(
       styles.item,
-      { [styles.visuallyHidden]: hidden },
+      {
+        [styles.visuallyHidden]: visibility === 'hidden',
+        [styles.hiddenOnMobile]: visibility === 'hiddenOnMobile',
+        [styles.mobileOnly]: visibility === 'mobileOnly',
+      },
       props.className
     )}
-    aria-hidden={hidden ? 'true' : undefined}
+    aria-hidden={visibility === 'hidden' ? 'true' : undefined}
   >
     {children}
     {position && <meta itemProp="position" content={`${position}`} />}
