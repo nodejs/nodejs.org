@@ -70,6 +70,7 @@ export default async function rehypeShikiji(options) {
       const languages = [];
       const displayNames = [];
       const codeTabsChildren = [];
+      const seenTabs = new Set();
 
       let defaultTab = '0';
       let groupId;
@@ -78,17 +79,33 @@ export default async function rehypeShikiji(options) {
       while (isCodeBlock(parent?.children[currentIndex])) {
         const codeElement = parent?.children[currentIndex].children[0];
         const meta = parseMeta(codeElement.data?.meta);
+        const displayName = meta.displayName?.replaceAll('|', '') ?? '';
+
+        let language = 'text';
 
         // We should get the language name from the class name
         if (codeElement.properties.className?.length) {
           const className = codeElement.properties.className.join(' ');
           const matches = className.match(/language-(?<language>.*)/);
 
-          languages.push(matches?.groups.language ?? 'text');
+          language = matches?.groups.language ?? 'text';
         }
 
+        // Stop grouping when a tab label repeats so sequential examples stay
+        // separate, matching MDXCodeTabs' label resolution (including mjs -> ESM)
+        const tabKey =
+          displayName.trim() ||
+          (language === 'mjs' ? 'ESM' : language.toUpperCase());
+
+        if (seenTabs.has(tabKey)) {
+          break;
+        }
+
+        seenTabs.add(tabKey);
+        languages.push(language);
+
         // Map the display names of each variant for the CodeTab
-        displayNames.push(meta.displayName?.replaceAll('|', '') ?? '');
+        displayNames.push(displayName);
 
         // Extract groupId if it exists
         if (meta.groupId) {
