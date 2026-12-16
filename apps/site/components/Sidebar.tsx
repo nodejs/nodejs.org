@@ -7,64 +7,40 @@ import { useRef } from 'react';
 import Link from '#site/components/Link';
 import useClientContext from '#site/hooks/useClientContext';
 import useScrollToElement from '#site/hooks/useScrollToElement';
-import useSiteNavigation from '#site/hooks/useSiteNavigation';
 import { usePathname } from '#site/navigation.mjs';
+import { getSideNavigation } from '#site/util/navigation';
 
-import type { FormattedMessage, NavigationKeys } from '#site/types';
-import type { RichTranslationValues } from 'next-intl';
+import type { NavigationKeys } from '#site/types';
+import type { NavigationItem } from '#site/util/navigation';
 import type { FC } from 'react';
 
 type SidebarProps = {
   navKeys: Array<NavigationKeys>;
-  context?: Record<string, RichTranslationValues>;
 };
 
-type MappedItem = {
-  label: FormattedMessage;
-  link: string;
-  target?: string;
-  items?: Array<[string, MappedItem]>;
-};
-
-type SidebarMappedEntry = {
-  label: FormattedMessage;
-  link: string;
-  target?: string;
-  items?: Array<SidebarMappedEntry>;
-};
-
-const mapItem = ([, item]: [string, MappedItem]): SidebarMappedEntry => ({
-  label: item.label,
-  link: item.link,
-  target: item.target,
-  items: item.items ? item.items.map(mapItem) : [],
+const toGroup = ({ label, items }: NavigationItem) => ({
+  groupName: label,
+  items,
 });
 
-const Sidebar: FC<SidebarProps> = ({ navKeys, context, ...props }) => {
-  const { getSideNavigation } = useSiteNavigation();
+const Sidebar: FC<SidebarProps> = ({ navKeys, ...props }) => {
   const pathname = usePathname()!;
   const t = useTranslations();
   const { frontmatter } = useClientContext();
   const sidebarRef = useRef<HTMLElement>(null);
-  const sideNavigation = getSideNavigation(navKeys, context);
+  const sideNavigation = getSideNavigation(t, navKeys);
 
   // Preserve sidebar scroll position across navigations
   useScrollToElement('sidebar', sidebarRef);
 
-  const mappedSidebarItems =
-    // If there's only a single navigation key, use its sub-items
-    // as our navigation.
-    (navKeys.length === 1 ? sideNavigation[0][1].items : sideNavigation).map(
-      ([, { label, items }]: [string, MappedItem]) => ({
-        groupName: label,
-        items: items ? items.map(mapItem) : [],
-      })
-    );
+  // If there's only a single navigation key, use its sub-items as our navigation
+  const groupItems =
+    navKeys.length === 1 ? sideNavigation[0].items : sideNavigation;
 
   return (
     <SidebarContainer
       ref={sidebarRef}
-      groups={mappedSidebarItems}
+      groups={groupItems.map(toGroup)}
       pathname={pathname}
       title={t('components.common.sidebar.title')}
       placeholder={frontmatter?.title}
