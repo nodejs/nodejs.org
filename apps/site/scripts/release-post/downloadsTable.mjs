@@ -64,7 +64,7 @@ const downloadOptions = [
   {
     title: 'AIX 64-bit Binary',
     templateUrl:
-      'https://nodejs.org/dist/v%version%/node-v%version%-aix-ppc64.tar.xz',
+      'https://nodejs.org/dist/v%version%/node-v%version%-aix-ppc64.tar.gz',
   },
   {
     title: 'ARMv7 32-bit Binary',
