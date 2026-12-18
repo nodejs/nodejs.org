@@ -113,6 +113,35 @@
         "os": "İşletim Sistemi",
         "version": "Versiyon",
         "platform": "Platform"
+      },
+      "codeBox": {
+        "snippets": {
+          "common": {
+            "installNode": "Node.js'i İndirip Kurun:",
+            "shouldPrint": "Şunu yazdırmalı \"{version}\"."
+          },
+          "brew": {
+            "install": "Homebrew'ü İndirip Kurun:"
+          },
+          "docker": {
+            "osSpecific": "Docker her işletim sistemi için özelleştirilmiş kurulum kılavuzu sunar.",
+            "runContainer": "Bir Node.js konteyneri oluşturun ve bir Shell oturumu başlatın:"
+          },
+          "fnm": {
+            "install": "fnm'yi indirin ve kurun:"
+          },
+          "npm": {
+            "verify": "npm sürümünüzü doğrulayın:"
+          },
+          "pnpm": {
+            "install": "pnpm'i indirin ve kurun:",
+            "verify": "pnpm sürümünüzü doğrulayın:"
+          },
+          "yarn": {
+            "install": "Yarn'ı indirin ve kurun:",
+            "verify": "Yarn sürümünüzü doğrulayın:"
+          }
+        }
       }
     }
   }

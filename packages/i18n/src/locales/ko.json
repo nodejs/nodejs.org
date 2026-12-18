@@ -141,6 +141,35 @@
           "brew": "Homebrew는 macOS와 Linux용 패키지 관리자입니다.",
           "choco": "Chocolatey는 Windows용 패키지 관리자입니다.",
           "docker": "Docker는 컨테이너화 플랫폼입니다. "
+        },
+        "snippets": {
+          "common": {
+            "installNode": "Node.js 다운로드 및 설치:",
+            "referToDocs": "공식 문서는 {url} 확인하세요.",
+            "shouldPrint": "{version}가 출력되어야 합니다."
+          },
+          "brew": {
+            "install": "Homebrew 다운로드 및 설치:"
+          },
+          "docker": {
+            "osSpecific": "Docker는 각 운영 체제별로 설치 지침을 제공합니다.",
+            "pullImage": "Node.js Docker 이미지를 풀(Pull)하세요:",
+            "runContainer": "Node.js 컨테이너를 생성하고 쉘 세션을 시작하세요:"
+          },
+          "fnm": {
+            "install": "fnm 다운로드 및 설치:"
+          },
+          "npm": {
+            "verify": "npm 버전을 확인:"
+          },
+          "pnpm": {
+            "install": "pnpm 다운로드 및 설치:",
+            "verify": "pnpm 버전 확인:"
+          },
+          "yarn": {
+            "install": "Yarn 다운로드 및 설치:",
+            "verify": "Yarn 버전 확인:"
+          }
         }
       }
     }
