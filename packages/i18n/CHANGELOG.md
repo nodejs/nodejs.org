@@ -1,5 +1,11 @@
 # @node-core/website-i18n
 
+## 2.0.4
+
+### Patch Changes
+
+- [#9411](https://github.com/nodejs/nodejs.org/pull/9411) [`0a4bf26`](https://github.com/nodejs/nodejs.org/commit/0a4bf266f88b4292c16057b19dbc95ffd8e2f80c) Thanks [@bmuenzenmeyer](https://github.com/bmuenzenmeyer)! - Selective rollback of beta docs in nav
+
 ## 2.0.3
 
 ### Patch Changes
