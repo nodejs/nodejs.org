@@ -144,6 +144,35 @@
           "brew": "Homebrew é um gestor de pacote para macOS e Linux.",
           "choco": "Chocolatey é um gestor de pacote para Windows.",
           "docker": "Docker é uma plataforma de contentorização."
+        },
+        "snippets": {
+          "common": {
+            "installNode": "Descarregar e instalar a Node.js:",
+            "referToDocs": "Podemos consultar a documentação oficial no {url}",
+            "shouldPrint": "Deveria imprimir \"{version}\"."
+          },
+          "brew": {
+            "install": "Descarregar e instalar a Homebrew:"
+          },
+          "docker": {
+            "osSpecific": "Docker possui instruções de instalação específicas para cada sistema operativo.",
+            "pullImage": "Puxar ou extrair a imagem de Docker da Node.js:",
+            "runContainer": "Criar um contentor de Node.js e iniciar uma sessão de Shell:"
+          },
+          "fnm": {
+            "install": "Descarregar e instalar a fnm:"
+          },
+          "npm": {
+            "verify": "Consultar a versão da npm:"
+          },
+          "pnpm": {
+            "install": "Descarregar e instalar a pnpm:",
+            "verify": "Consultar a versão da pnpm:"
+          },
+          "yarn": {
+            "install": "Descarregar e instalar a Yarn:",
+            "verify": "Consultar a versão da Yarn:"
+          }
         }
       }
     },

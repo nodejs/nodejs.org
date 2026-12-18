@@ -254,6 +254,57 @@
           "docker": "Docker est une plateforme de conteneurisation.",
           "n": "\"n\" est un gestionnaire de versions Node.js multiplateforme.",
           "asdf": "\"asdf\" est un gestionnaire de versions multiplateforme qui prend en charge plusieurs langages."
+        },
+        "snippets": {
+          "common": {
+            "installNode": "Télécharger et installer Node.js :",
+            "inLieuOfRestartingShell": "au lieu de redémarrer le shell",
+            "referToDocs": "Veuillez consulter la documentation officielle à l’adresse {url}",
+            "shouldPrint": "Doit afficher \"{version}\"."
+          },
+          "asdf": {
+            "osSpecific": "asdf dispose d’instructions d’installation spécifiques pour chaque système d’exploitation.",
+            "syntaxNote": "Cet extrait utilise la syntaxe de commande asdf v0.16+.",
+            "installPlugin": "Installez le plugin Node.js :",
+            "setDefault": "Définissez Node.js comme valeur par défaut globale :"
+          },
+          "brew": {
+            "install": "Télécharger et installer Homebrew :"
+          },
+          "choco": {
+            "install": "Téléchargez et installez Chocolatey :"
+          },
+          "corepack": {
+            "install": "Installer Corepack:"
+          },
+          "docker": {
+            "osSpecific": "Docker a des instructions d'installation spécifiques pour chaque système d'exploitation.",
+            "pullImage": "Récupère l'image Docker de Node.js :",
+            "runContainer": "Créer un conteneur Node.js et démarrer une session Shell :"
+          },
+          "fnm": {
+            "install": "Télécharger et installer fnm :"
+          },
+          "n": {
+            "manualInstall": "Node.js s'installe déjà pendant n-install, mais vous pouvez aussi l'installer manuellement :"
+          },
+          "node": {
+            "verify": "Vérifiez la version de Node.js :"
+          },
+          "npm": {
+            "verify": "Vérifier la version de npm :"
+          },
+          "nvm": {
+            "install": "Télécharger et installer nvm :"
+          },
+          "pnpm": {
+            "install": "Télécharger et installer pnpm :",
+            "verify": "Vérifier la version de pnpm :"
+          },
+          "yarn": {
+            "install": "Télécharger et installer Yarn :",
+            "verify": "Vérifier la version de Yarn :"
+          }
         }
       }
     },

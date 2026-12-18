@@ -170,6 +170,43 @@
           "choco": "Chocolatey 是 Windows 的套件管理程式。",
           "docker": "Docker 是一款容器化平台。",
           "n": "「n」是跨平台的 Node.js 版本管理程式。"
+        },
+        "snippets": {
+          "common": {
+            "installNode": "下載並安裝 Node.js：",
+            "inLieuOfRestartingShell": "不想重新啟動 shell 時，執行：",
+            "referToDocs": "請至 {url} 查閱官方文件",
+            "shouldPrint": "應會印出 \"{version}\"。"
+          },
+          "brew": {
+            "install": "下載並安裝 Homebrew："
+          },
+          "docker": {
+            "osSpecific": "Docker 針對不同作業系統有特定的安裝指示。",
+            "pullImage": "拉取 Node.js Docker 映像：",
+            "runContainer": "建立 Node.js 容器並啟動 Shell 工作階段："
+          },
+          "fnm": {
+            "install": "下載並安裝 fnm："
+          },
+          "n": {
+            "install": "下載並安裝 n 及 Node.js：",
+            "manualInstall": "n-install 執行時已安裝 Node.js，但您還是可以手動安裝："
+          },
+          "npm": {
+            "verify": "核對 npm 版本："
+          },
+          "nvm": {
+            "install": "下載並安裝 nvm："
+          },
+          "pnpm": {
+            "install": "下載並安裝 pnpm：",
+            "verify": "核對 pnpm 版本："
+          },
+          "yarn": {
+            "install": "下載並安裝 Yarn：",
+            "verify": "核對 Yarn 版本："
+          }
         }
       }
     },

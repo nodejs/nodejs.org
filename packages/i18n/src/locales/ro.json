@@ -264,6 +264,63 @@
           "asdf": "„asdf” este un manager de versiuni multiplatformă care acceptă mai multe limbi.",
           "vp": "„Vite+” este un lanț de instrumente unificat pentru dezvoltarea web cu gestionarea versiunilor Node.js.",
           "zeroinstall": "0install este un manager de pachete descentralizat și multiplatformă."
+        },
+        "snippets": {
+          "common": {
+            "installNode": "Descarcă și instalează Node.js:",
+            "inLieuOfRestartingShell": "în loc de a reporni shell-ul",
+            "referToDocs": "Te rog să consulți documentația oficială la {url}",
+            "shouldPrint": "Ar trebui să afișeze „{version}”."
+          },
+          "asdf": {
+            "osSpecific": "asdf are instrucțiuni specifice de instalare pentru fiecare sistem de operare.",
+            "syntaxNote": "Acest fragment utilizează sintaxa de comandă asdf v0.16+.",
+            "installPlugin": "Instalează modulul Node.js:",
+            "setDefault": "Setează Node.js ca implicit la nivel global:"
+          },
+          "brew": {
+            "install": "Descarcă și instalează Homebrew:"
+          },
+          "choco": {
+            "install": "Descarcă și instalează Chocolatey:"
+          },
+          "corepack": {
+            "install": "Instalează Corepack:"
+          },
+          "docker": {
+            "osSpecific": "Docker are instrucțiuni specifice de instalare pentru fiecare sistem de operare.",
+            "pullImage": "Trage imaginea Docker pentru Node.js:",
+            "runContainer": "Creează un container Node.js și pornește o sesiune Shell:"
+          },
+          "fnm": {
+            "install": "Descarcă și instalează fnm:"
+          },
+          "node": {
+            "verify": "Verifică versiunea Node.js:"
+          },
+          "npm": {
+            "verify": "Verifică versiunea npm:"
+          },
+          "nvm": {
+            "install": "Descarcă și instalează nvm:"
+          },
+          "pnpm": {
+            "install": "Descarcă și instalează pnpm:",
+            "verify": "Verifică versiunea pnpm:"
+          },
+          "vp": {
+            "install": "Descarcă și instalează Vite+:"
+          },
+          "yarn": {
+            "install": "Descarcă și instalează Yarn:",
+            "verify": "Verifică versiunea Yarn:"
+          },
+          "zeroinstall": {
+            "install": "Obține 0install:",
+            "addToPath": "Adaugă Node.js și npm în PATH:",
+            "enableGlobal": "Activează instalarea globală a pachetelor:",
+            "makeRunnable": "Fă executabile comenzile instalate la nivel global (adaugă la profilul tău pentru a persista):"
+          }
         }
       }
     },

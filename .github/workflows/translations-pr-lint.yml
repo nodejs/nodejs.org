@@ -15,8 +15,6 @@ on:
       - '!apps/site/pages/en/**/*.mdx'
       - 'packages/i18n/src/locales/*.json'
       - '!packages/i18n/src/locales/en.json'
-      - 'apps/site/snippets/**/*.bash'
-      - '!apps/site/snippets/en/**/*.bash'
 
 # Cancel any runs on the same branch
 concurrency:

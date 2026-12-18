@@ -116,7 +116,53 @@
         "platform": "Plataforma"
       },
       "codeBox": {
-        "unsupportedVersionWarning": "Esta versión está fuera de mantenimiento. Utilice una versión con soporte vigente. <link>Conozca el soporte EOL.</link>"
+        "unsupportedVersionWarning": "Esta versión está fuera de mantenimiento. Utilice una versión con soporte vigente. <link>Conozca el soporte EOL.</link>",
+        "snippets": {
+          "common": {
+            "installNode": "Descarga e instala Node.js:",
+            "inLieuOfRestartingShell": "en lugar de reiniciar la shell",
+            "referToDocs": "Por favor consulta la documentación oficial en {url}",
+            "shouldPrint": "Debería mostrar \"{version}\"."
+          },
+          "brew": {
+            "install": "Descarga e instala Homebrew:"
+          },
+          "choco": {
+            "install": "Descarga e instala Chocolatey:"
+          },
+          "corepack": {
+            "install": "Instalar Corepack:"
+          },
+          "docker": {
+            "osSpecific": "Docker provee instrucciones dedicadas para cada sistema operativo.",
+            "pullImage": "Descarga la imagen de Docker de Node.js:",
+            "runContainer": "Crea un contenedor de Node.js e inicia una sesión shell:"
+          },
+          "fnm": {
+            "install": "Descarga e instala fnm:"
+          },
+          "n": {
+            "install": "Descarga e instala n y Node.js:",
+            "manualInstall": "Node.js ya se instala durante n-install, pero también puedes instalarlo manualmente:"
+          },
+          "node": {
+            "verify": "Verifica la versión de Node.js:"
+          },
+          "npm": {
+            "verify": "Verifica versión de npm:"
+          },
+          "nvm": {
+            "install": "Descarga e instala nvm:"
+          },
+          "pnpm": {
+            "install": "Descarga e instala pnpm:",
+            "verify": "Verifica versión de pnpm:"
+          },
+          "yarn": {
+            "install": "Descarga e instala Yarn:",
+            "verify": "Verifica la versión de Yarn:"
+          }
+        }
       }
     }
   }

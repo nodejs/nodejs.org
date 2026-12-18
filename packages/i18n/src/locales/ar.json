@@ -264,6 +264,63 @@
           "asdf": "\"asdf\" هو مدير إصدارات يعمل على عدة أنظمة تشغيل ويدعم عدة لغات برمجية.",
           "vp": "\"Vite+\" مجموعة أدوات موحّدة لتطوير الويب، تتضمن إدارة إصدارات Node.js.",
           "zeroinstall": "‏0install هو مدير حزم لامركزي يعمل على أنظمة تشغيل متعددة."
+        },
+        "snippets": {
+          "common": {
+            "installNode": "تحميل و تثبيت Node.js:",
+            "inLieuOfRestartingShell": "بدلًا من إعادة تشغيل مفسّر الأوامر Shell",
+            "referToDocs": "راجع الوثائق الرسمية: {url}",
+            "shouldPrint": "يجب أن يطبع \"{version}\"."
+          },
+          "asdf": {
+            "osSpecific": "لدى asdf خطوات تثبيت تختلف حسب نظام التشغيل.",
+            "syntaxNote": "يستخدم هذا المثال صيغة أوامر asdf v0.16+.",
+            "installPlugin": "تثبيت إضافة Node.js:",
+            "setDefault": "تعيين Node.js كإصدار افتراضي عام:"
+          },
+          "brew": {
+            "install": "تحميل و تثبيت Homebrew:"
+          },
+          "choco": {
+            "install": "تحميل و تثبيت Chocolatey:"
+          },
+          "corepack": {
+            "install": "تثبيت Corepack:"
+          },
+          "docker": {
+            "osSpecific": "لدى Docker تعليمات تثبيت محددة لكل نظام تشغيل.",
+            "pullImage": "جلب صورة Node.js الخاصة بـ Docker:",
+            "runContainer": "أنشئ حاوية Node.js ثم فتح جلسة Shell داخلها"
+          },
+          "fnm": {
+            "install": "تحميل و تثبيت fnm:"
+          },
+          "n": {
+            "install": "تحميل وتثبيت n و Node.js:",
+            "manualInstall": "يتم تثبيت Node.js تلقائيًا أثناء عملية n-install، لكن يمكنك أيضًا تثبيته يدويًا:"
+          },
+          "node": {
+            "verify": "توثيق اصدار Node.js:"
+          },
+          "npm": {
+            "verify": "التحقق من اصدار npm:"
+          },
+          "nvm": {
+            "install": "تحميل و تثبيت nvm:"
+          },
+          "pnpm": {
+            "install": "تحميل و تثبيت pnpm:",
+            "verify": "توثيق اصدار pnpm:"
+          },
+          "vp": {
+            "install": "تحميل و تثبيت Vite+:"
+          },
+          "zeroinstall": {
+            "install": "الحصول على 0install:",
+            "addToPath": "إضافة Node.js وnpm إلى PATH:",
+            "enableGlobal": "تفعيل تثبيت الحزم عالميًا:",
+            "makeRunnable": "إتاحة تشغيل الأوامر المثبّتة عالميًا (أضف هذا إلى ملف إعدادات Shell ليبقى الإعداد محفوظًا):"
+          }
         }
       }
     },
