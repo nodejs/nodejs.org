@@ -28,7 +28,7 @@ export const Default: Story = {
       },
       {
         text: 'Beta Docs',
-        link: 'https://beta.docs.nodejs.org/',
+        link: 'https://doc-kit.nodejs.org/',
         target: '_blank',
         accent: true,
       },
