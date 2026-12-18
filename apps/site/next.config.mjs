@@ -52,6 +52,8 @@ const nextConfig = {
   typedRoutes: true,
   // Experimental Flags
   experimental: {
+    // Turn off nextjs dev server reminders of upgrades and AGENTS.md generation
+    agentRules: false,
     // Ensure that server-side code is also minified
     serverMinification: true,
     // Use Workers and Threads for webpack compilation
