@@ -50,8 +50,12 @@ const nextConfig = {
   // Enable statically typed links
   // @see https://nextjs.org/docs/app/api-reference/config/typescript#statically-typed-links
   typedRoutes: true,
+  // Disable AGENTS.md generation
+  agentRules: false,
   // Experimental Flags
   experimental: {
+    // Disable dev/build upgrade reminders
+    agentUpgrade: false,
     // Ensure that server-side code is also minified
     serverMinification: true,
     // Use Workers and Threads for webpack compilation
