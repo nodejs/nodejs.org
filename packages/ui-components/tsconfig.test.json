@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.src.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "rootDir": "src",
+    "noEmit": true,
+    "tsBuildInfoFile": "dist/tsconfig.test.tsbuildinfo"
+  },
+  "include": ["src/**/*.test.*"],
+  "exclude": []
+}

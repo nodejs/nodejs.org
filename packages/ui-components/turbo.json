@@ -2,29 +2,49 @@
   "$schema": "https://turbo.build/schema.json",
   "extends": ["//"],
   "tasks": {
+    "lint": {
+      "dependsOn": ["lint:js", "lint:css"],
+      "inputs": ["package.json", "turbo.json"],
+      "description": "Invoked by root `lint`; run locally: `pnpm -F @node-core/ui-components turbo lint`"
+    },
     "lint:js": {
-      "inputs": ["**/*.{json,mjs,js,ts,tsx}"]
+      "inputs": [
+        "**/*.{js,jsx,ts,tsx}",
+        "!{node_modules,dist,storybook-static}/**",
+        "package.json",
+        "tsconfig*.json"
+      ]
     },
     "lint:css": {
-      "inputs": ["**/*.css"],
+      "inputs": ["**/*.css", "!{node_modules,dist,storybook-static}/**"],
       "outputs": [".stylelintcache"]
     },
     "lint:fix": {
+      "dependsOn": ["lint:js:fix", "lint:css:fix"],
+      "description": "Invoked by root `lint:fix`; run locally: `pnpm turbo lint:fix`",
       "cache": false
     },
-    "lint:types": {
-      "cache": false
-    },
+    "lint:js:fix": { "cache": false },
+    "lint:css:fix": { "cache": false },
+    "lint:types": { "cache": false },
     "storybook": {
       "cache": false,
       "persistent": true
     },
     "storybook:build": {
-      "inputs": ["**/*.{ts,tsx,mjs,css,json}"],
+      "inputs": [
+        "**/*.{ts,tsx,js,jsx,css,json,html,svg}",
+        "!{node_modules,dist,storybook-static}/**",
+        ".postcssrc.json"
+      ],
       "outputs": ["storybook-static/**"]
     },
     "test:unit": {
-      "inputs": ["**/*.{ts,tsx,mjs}"]
+      "inputs": [
+        "**/*.{ts,tsx,js,jsx,css,json}",
+        "!{node_modules,dist,storybook-static}/**",
+        "../../tests/setup.mjs"
+      ]
     }
   }
 }

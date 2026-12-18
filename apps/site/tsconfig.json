@@ -1,41 +1,9 @@
 {
-  "compilerOptions": {
-    "target": "esnext",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "Bundler",
-    "customConditions": ["default"],
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "baseUrl": "."
-  },
-  "mdx": {
-    "checkMdx": true
-  },
-  "include": [
-    "**/*.js",
-    "**/*.jsx",
-    "**/*.mdx",
-    "**/*.mjs",
-    "**/*.ts",
-    "**/*.tsx",
-    // Explicitly include since the globs won't match the `.`
-    ".stylelintrc.mjs",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
-  ],
-  "exclude": ["node_modules", ".next", ".open-next"]
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.src.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.playwright.json" },
+    { "path": "./tsconfig.test.json" }
+  ]
 }

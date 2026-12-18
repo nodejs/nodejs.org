@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.src.json",
+  "compilerOptions": {
+    "lib": ["esnext"],
+    "types": ["node"],
+    "allowJs": true,
+    "allowImportingTsExtensions": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "noEmit": true,
+    "rootDir": ".",
+    "tsBuildInfoFile": "dist/tsconfig.node.tsbuildinfo"
+  },
+  "include": [".stylelintrc.js", "src/stylelint/*.js", ".storybook/**/*"]
+}
