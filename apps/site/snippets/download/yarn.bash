@@ -1,8 +1,8 @@
 ${props.installMethod === 'VP' ?
   '' :
-  `# Download and install Yarn:
+  `# ${t('yarn.install')}
 corepack enable yarn`
 }
 
-# Verify Yarn version:
+# ${t('yarn.verify')}
 yarn -v

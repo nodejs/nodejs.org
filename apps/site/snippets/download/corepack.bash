@@ -1,5 +1,5 @@
 ${props.installMethod === 'VP' ?
   '' :
-  `# Install Corepack:
+  `# ${t('corepack.install')}
 npm install -g corepack`
 }

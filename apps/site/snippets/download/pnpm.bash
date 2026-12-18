@@ -1,8 +1,8 @@
 ${props.installMethod === 'VP' ?
   '' :
-  `# Download and install pnpm:
+  `# ${t('pnpm.install')}
 corepack enable pnpm`
 }
 
-# Verify pnpm version:
+# ${t('pnpm.verify')}
 pnpm -v

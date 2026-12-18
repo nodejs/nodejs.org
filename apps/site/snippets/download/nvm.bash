@@ -1,8 +1,8 @@
-# Download and install nvm:
+# ${t('nvm.install')}
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 
-# in lieu of restarting the shell
+# ${t('common.inLieuOfRestartingShell')}
 \. "$HOME/.nvm/nvm.sh"
 
-# Download and install Node.js:
+# ${t('common.installNode')}
 nvm install ${props.release.status === 'Alpha' ? '--only=alpha ' : ''}${props.release.major}

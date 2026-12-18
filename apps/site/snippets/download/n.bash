@@ -1,5 +1,5 @@
-# Download and install n and Node.js:
+# ${t('n.install')}
 curl -fsSL https://raw.githubusercontent.com/mklement0/n-install/stable/bin/n-install | bash -s ${props.release.major}
 
-# Node.js already installs during n-install, but you can also install it manually:
+# ${t('n.manualInstall')}
 #   n install ${props.release.major}
