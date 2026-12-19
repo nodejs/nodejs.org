@@ -34,6 +34,10 @@ const TableOfContents: FC<TableOfContentsProps> = ({
     ({ depth }) => depth >= minDepth && depth <= maxDepth
   );
 
+  if (filteredHeadings.length === 0) {
+    return null;
+  }
+
   return (
     <details className={classNames(styles.details, className)} {...props}>
       <summary className={styles.summary}>
