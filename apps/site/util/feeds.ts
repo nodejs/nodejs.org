@@ -43,11 +43,9 @@ export const generateWebsiteFeeds = ({ posts }: BlogPostsRSC) => {
         .map(post => {
           const date = new Date(post.date);
           const time = date.getTime();
-          const authors = mapAuthorToCardAuthors(post.author ?? '').map(
-            name => ({
-              name,
-            })
-          );
+          const authors = mapAuthorToCardAuthors(post.author).map(name => ({
+            name,
+          }));
 
           return {
             title: post.title,

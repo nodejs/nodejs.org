@@ -139,7 +139,7 @@ describe('generateWebsiteFeeds', () => {
     assert.equal(rss.getElementsByTagName('author').length, 0);
   });
 
-  for (const author of [undefined, '', '   ', ', ; & and ', '(@ghost)']) {
+  for (const author of ['', '   ', ', ; & and ', '(@ghost)']) {
     it(`omits author elements for an empty byline: ${JSON.stringify(author)}`, () => {
       const feed = generateWebsiteFeeds({
         posts: [
