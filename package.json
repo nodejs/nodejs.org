@@ -13,7 +13,7 @@
     "name": "Node.js Website Team and Contributors"
   },
   "scripts": {
-    "build": "turbo build --filter=@node-core/website",
+    "build": "node ./apps/site/site_check.mjs",
     "changeset": "changeset",
     "changeset:version": "changeset version",
     "deploy": "turbo deploy --filter=@node-core/website",
