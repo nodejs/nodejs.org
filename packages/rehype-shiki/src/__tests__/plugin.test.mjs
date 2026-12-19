@@ -88,4 +88,19 @@ describe('rehypeShikiji', async () => {
     (await rehypeShikiji())(mockTree);
     assert.ok(parent.children.some(child => child.tagName === 'CodeTabs'));
   });
+
+  it('does not crash on a <pre> element with no children', async () => {
+    const parent = {
+      children: [{ tagName: 'pre', children: [] }],
+    };
+
+    mockVisit.mock.mockImplementation((tree, selector, visitor) => {
+      if (selector === 'element') {
+        visitor(parent.children[0], 0, parent);
+      }
+    });
+
+    (await rehypeShikiji())(mockTree);
+    assert.strictEqual(parent.children.length, 1);
+  });
 });

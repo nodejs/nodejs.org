@@ -28,9 +28,9 @@ import { parseArgs } from 'node:util';
 import handlebars from 'handlebars';
 import { format } from 'prettier';
 
-import { downloadsTable } from './downloadsTable.mjs';
 import prettierConfig from '../../../../.prettierrc.json' with { type: 'json' };
 import { getRelativePath } from '../../next.helpers.mjs';
+import { downloadsTable } from './downloadsTable.mjs';
 
 const URLS = {
   NODE_DIST_JSON: 'https://nodejs.org/dist/index.json',

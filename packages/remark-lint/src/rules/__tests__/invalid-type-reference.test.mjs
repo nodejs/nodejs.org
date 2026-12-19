@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { testRule } from './utils.mjs';
 import invalidTypeReference from '../invalid-type-reference.mjs';
+import { testRule } from './utils.mjs';
 
 const testCases = [
   {

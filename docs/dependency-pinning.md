@@ -26,6 +26,34 @@ When adding dependencies, you should consider if that dependency should be saved
 - Node. js-only dependencies used in scripts or during the build process of the Website (not used within actual Application code) should use `~` instead. Examples include `glob`, `@nodevu/core`
 - TypeScript type packages of corresponding packages should follow the same `semver` of their respective packages
 
+### Shared dependencies and the catalog
+
+A dependency used by more than one workspace package (`apps/*`, `packages/*`, `platforms/*` or the root `package.json`) has its version declared once, in the `catalog` section of [`pnpm-workspace.yaml`](../pnpm-workspace.yaml). Each package that uses it references the catalog instead of repeating the version:
+
+```json
+"dependencies": {
+  "semver": "catalog:"
+}
+```
+
+This keeps every package on the same version and lets Dependabot update a shared dependency in one place. The pinning guidelines above still apply: choose the range (exact, `~` or `^`) for the catalog entry.
+
+When a package is published, pnpm replaces `catalog:` with the catalog's range, so consumers of `@node-core/*` packages see ordinary version ranges.
+
+The workspace sets `catalogMode: strict`, which changes how `pnpm add` and `pnpm update` behave:
+
+- Adding a dependency that is already in the catalog saves it as `catalog:`, even when you name a version, as long as that version is within the catalog range.
+- Asking for a version outside the catalog range fails with `ERR_PNPM_CATALOG_VERSION_MISMATCH`. To move to that version, change the catalog entry in `pnpm-workspace.yaml` instead, which updates every package that uses it.
+- Adding a dependency that is not in the catalog yet creates a catalog entry for it and saves it as `catalog:`.
+
+Strict mode does not check hand-edited `package.json` files: `pnpm install` accepts a literal range for a dependency that has a catalog entry. When you add a dependency to a second package by hand, move it into the catalog and reference it with `catalog:` in both packages.
+
+`node --run lint:catalog` checks this, and runs in CI with the other lint tasks. It fails when:
+
+- a dependency used by more than one workspace package has a literal range instead of `catalog:`
+- a package references `catalog:` for a dependency that has no catalog entry
+- a catalog entry is not used by any package
+
 ### About manual updates
 
 This document intends to outline the strategy we have when adding dependencies. We also recommend that Team members only add new dependencies when explicitly needed. The more dependencies, the harder it gets to review and understand the complexity of the Website Application. You can avoid adding new dependencies if possible.
