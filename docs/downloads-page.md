@@ -110,30 +110,39 @@ export const InstallationMethodLabel: Record<InstallationMethod, string> = {
 
 ### 4. Create Installation Snippet
 
-Add installation instructions in `apps/site/snippets/en/download/`:
+Add installation instructions in `apps/site/snippets/download/`:
 
 ```bash
-# apps/site/snippets/en/download/exampleMethod.bash
-# Install Node.js ${props.version} using Example Method
-curl -fsSL https://example.com/install.sh | bash -s -- ${props.version}
+# apps/site/snippets/download/exampleMethod.bash
+# ${t('exampleMethod.install')}
+curl -fsSL https://example.com/install.sh | bash -s -- ${props.release.version}
 
-# Verify installation
-node --version
-npm --version
+# ${t('common.installNode')}
+example install node@${props.release.major}
 ```
+
+Snippets are shared by every locale. Never write natural language directly into a snippet: put each comment in
+`packages/i18n/src/locales/en.json` under `layouts.download.codeBox.snippets` and reference it with `t()`.
+Translators then only see the sentence, never the code around it, and the code can't drift between locales.
 
 #### Snippet Variables
 
 The snippet has access to a `props` variable of type `ReleaseContextType`:
 
-- `props.version`: Current Node.js version (e.g., "20.0.0")
-- `props.major`: Major version number
-- `props.versionWithPrefix`: Version with "v" prefix (e.g., "v20.0.0")
+- `props.release.version`: Current Node.js version (e.g., "20.0.0")
+- `props.release.major`: Major version number
+- `props.release.versionWithPrefix`: Version with "v" prefix (e.g., "v20.0.0")
+- `props.os`, `props.installMethod`, `props.packageManager`: The current selections
 - Additional release information
 
-### 5. Add Translation Key
+It also has access to `t(key, values?)`, which resolves a message relative to
+`layouts.download.codeBox.snippets`. Pass anything that isn't prose (URLs, versions) as a value
+rather than writing it into the message, e.g. `${t('common.shouldPrint', { version: props.release.npm })}`.
+Shared phrases such as `common.installNode` should be reused rather than duplicated.
 
-Add descriptive text in `packages/i18n/src/locales/en.json`:
+### 5. Add Translation Keys
+
+Add the snippet comments and descriptive text in `packages/i18n/src/locales/en.json`:
 
 ```json
 {
@@ -142,6 +151,11 @@ Add descriptive text in `packages/i18n/src/locales/en.json`:
       "codeBox": {
         "platformInfo": {
           "exampleMethod": "Install Node.js using the Example Method package manager. This method provides automatic updates and easy version management."
+        },
+        "snippets": {
+          "exampleMethod": {
+            "install": "Download and install Example Method:"
+          }
         }
       }
     }
@@ -172,7 +186,7 @@ export const PACKAGE_MANAGERS = [
 Follow the same steps as installation methods, but:
 
 - Add icons to `@node-core/ui-components/Icons/PackageManager/`
-- Create snippets in `apps/site/snippets/en/download/`
+- Create snippets in `apps/site/snippets/download/`
 - Update `PackageManager` types instead of `InstallationMethod`
 
 ## Compatibility Configuration

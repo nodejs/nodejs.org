@@ -145,6 +145,51 @@
           "choco": "Chocolatey 是一款 Windows 软件包管理器。",
           "docker": "Docker 是一个容器化平台。",
           "n": "\"n\" 是一个跨平台的 Node.js 版本管理器。"
+        },
+        "snippets": {
+          "common": {
+            "installNode": "下载并安装 Node.js：",
+            "inLieuOfRestartingShell": "代替重启 shell",
+            "referToDocs": "请参考 {url} 给出的官方文档"
+          },
+          "brew": {
+            "install": "下载并安装 Homebrew："
+          },
+          "choco": {
+            "install": "下载并安装 Chocolatey："
+          },
+          "corepack": {
+            "install": "安装 Corepack："
+          },
+          "docker": {
+            "osSpecific": "Docker 对每个操作系统都有特定的安装指导。",
+            "pullImage": "拉取 Node.js Docker 镜像：",
+            "runContainer": "创建 Node.js 容器并启动一个 Shell 会话："
+          },
+          "fnm": {
+            "install": "下载并安装 fnm："
+          },
+          "n": {
+            "install": "下载并安装 n 和 Node.js：",
+            "manualInstall": "Node.js 已在 n 安装时安装，但是你也可以手动安装它："
+          },
+          "node": {
+            "verify": "验证 Node.js 版本："
+          },
+          "npm": {
+            "verify": "验证 npm 版本："
+          },
+          "nvm": {
+            "install": "下载并安装 nvm："
+          },
+          "pnpm": {
+            "install": "下载并安装 pnpm：",
+            "verify": "验证 pnpm 版本："
+          },
+          "yarn": {
+            "install": "下载并安装 Yarn:",
+            "verify": "验证 Yarn 版本："
+          }
         }
       }
     },

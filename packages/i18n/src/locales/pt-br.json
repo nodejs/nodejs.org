@@ -244,6 +244,47 @@
           "choco": "Chocolatey é um gerenciador de pacotes para Windows.",
           "docker": "Docker é uma plataforma de conteinerização.",
           "n": "\"n\" é um gerenciador de versões do Node.js multiplataforma."
+        },
+        "snippets": {
+          "common": {
+            "installNode": "Baixar e instalar o Node.js:",
+            "referToDocs": "Consulte a documentação oficial em {url}",
+            "shouldPrint": "Deve exibir \"{version}\"."
+          },
+          "brew": {
+            "install": "Baixar e instalar o Homebrew:"
+          },
+          "choco": {
+            "install": "Baixar e instalar o Chocolatey:"
+          },
+          "corepack": {
+            "install": "Instalar Corepack:"
+          },
+          "docker": {
+            "osSpecific": "O Docker possui instruções específicas de instalação para cada sistema operacional.",
+            "pullImage": "Baixar a imagem Docker do Node.js:",
+            "runContainer": "Criar um contêiner do Node.js e iniciar uma sessão Shell:"
+          },
+          "fnm": {
+            "install": "Baixar e instalar o fnm:"
+          },
+          "node": {
+            "verify": "Verifique a versão do Node.js:"
+          },
+          "npm": {
+            "verify": "Verificar a versão do npm:"
+          },
+          "nvm": {
+            "install": "Baixar e instalar o nvm:"
+          },
+          "pnpm": {
+            "install": "Baixar e instalar o pnpm:",
+            "verify": "Verificar a versão do pnpm:"
+          },
+          "yarn": {
+            "install": "Baixar e instalar o Yarn:",
+            "verify": "Verificar a versão do Yarn:"
+          }
         }
       }
     },

@@ -29,10 +29,25 @@ import type { FC } from 'react';
 const interpreter = createInterpreter({}, 'script');
 
 /**
+ * Resolves a translated message for a snippet comment. Messages live under
+ * `layouts.download.codeBox.snippets` so translators only ever see prose, never code.
+ * The resolved message is passed back as a value (not as template source),
+ * so translations cannot inject code into the snippet.
+ */
+type SnippetTranslator = (
+  key: string,
+  values?: Record<string, string | number>
+) => string;
+
+/**
  * Parses a snippet string using the interpreter with the given release context
  */
-const parseSnippet = (snippet: string, releaseContext: ReleaseContextType) => {
-  interpreter.import({ props: releaseContext });
+const parseSnippet = (
+  snippet: string,
+  releaseContext: ReleaseContextType,
+  t: SnippetTranslator
+) => {
+  interpreter.import({ props: releaseContext, t });
   interpreter.run(`exports.content = \`${snippet}\``);
   return interpreter.exports.content;
 };
@@ -44,7 +59,14 @@ const useSnippetProcessor = (
   snippets: Array<DownloadSnippet>,
   context: ReleaseContextType
 ) => {
+  const tSnippets = useTranslations('layouts.download.codeBox.snippets');
+
   return useMemo(() => {
+    // Snippet message keys are referenced from the `.bash` files, so they
+    // cannot be statically typed against the message catalog
+    const t: SnippetTranslator = (key, values) =>
+      tSnippets(key as Parameters<typeof tSnippets>[0], values);
+
     // Find relevant snippets
     const installMethodSnippet = snippets.find(
       ({ name }) => name === context.installMethod.toLowerCase()
@@ -76,7 +98,7 @@ const useSnippetProcessor = (
     ]
       .filter(Boolean)
       .map(snippet =>
-        parseSnippet((snippet as DownloadSnippet).content, context)
+        parseSnippet((snippet as DownloadSnippet).content, context, t)
       )
       .map(content => content.trim())
       .filter(Boolean)
@@ -88,7 +110,7 @@ const useSnippetProcessor = (
       parsedContent,
       context.os === 'WIN' ? 'ps1' : 'bash'
     );
-  }, [snippets, context]);
+  }, [snippets, context, tSnippets]);
 };
 
 /**

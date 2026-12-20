@@ -264,6 +264,71 @@
           "asdf": "\"asdf\" is a cross-platform version manager that supports multiple languages.",
           "vp": "\"Vite+\" is a unified toolchain for web development with Node.js version management.",
           "zeroinstall": "0install is a cross-platform decentralized package manager."
+        },
+        "snippets": {
+          "common": {
+            "installNode": "Download and install Node.js:",
+            "inLieuOfRestartingShell": "In lieu of restarting the shell",
+            "referToDocs": "Please refer to the official documentation at {url}",
+            "shouldPrint": "Should print \"{version}\"."
+          },
+          "asdf": {
+            "osSpecific": "asdf has specific installation instructions for each operating system.",
+            "syntaxNote": "This snippet uses asdf v0.16+ command syntax.",
+            "installPlugin": "Install the Node.js plugin:",
+            "setDefault": "Set Node.js as the global default:"
+          },
+          "brew": {
+            "install": "Download and install Homebrew:"
+          },
+          "choco": {
+            "install": "Download and install Chocolatey:"
+          },
+          "corepack": {
+            "install": "Install Corepack:"
+          },
+          "docker": {
+            "osSpecific": "Docker has specific installation instructions for each operating system.",
+            "pullImage": "Pull the Node.js Docker image:",
+            "runContainer": "Create a Node.js container and start a Shell session:"
+          },
+          "fnm": {
+            "install": "Download and install fnm:"
+          },
+          "n": {
+            "install": "Download and install n and Node.js:",
+            "manualInstall": "Node.js already installs during n-install, but you can also install it manually:"
+          },
+          "node": {
+            "verify": "Verify the Node.js version:"
+          },
+          "npm": {
+            "verify": "Verify npm version:"
+          },
+          "nvm": {
+            "install": "Download and install nvm:"
+          },
+          "nvmWindows": {
+            "notice": "NOTICE: This is not nvm. This is a separate version manager dedicated to Windows.",
+            "install": "Download and install NVM for Windows:"
+          },
+          "pnpm": {
+            "install": "Download and install pnpm:",
+            "verify": "Verify pnpm version:"
+          },
+          "vp": {
+            "install": "Download and install Vite+:"
+          },
+          "yarn": {
+            "install": "Download and install Yarn:",
+            "verify": "Verify Yarn version:"
+          },
+          "zeroinstall": {
+            "install": "Get 0install:",
+            "addToPath": "Add Node.js and npm to PATH:",
+            "enableGlobal": "Enable global package installation:",
+            "makeRunnable": "Make globally installed commands runnable (add to your profile to persist):"
+          }
         }
       }
     },

@@ -255,6 +255,58 @@
           "docker": "Docker adalah platform kontainerisasi.",
           "n": "\"n\" adalah manajer versi Node.js lintas-platform.",
           "asdf": "\"asdf\" adalah manajer versi lintas platform yang mendukung berbagai bahasa."
+        },
+        "snippets": {
+          "common": {
+            "installNode": "Unduh dan pasang Node.js:",
+            "inLieuOfRestartingShell": "sebagai pengganti memulai ulang shell",
+            "referToDocs": "Silakan merujuk ke dokumentasi resmi di {url}",
+            "shouldPrint": "Harusnya mencetak \"{version}\"."
+          },
+          "asdf": {
+            "osSpecific": "asdf memiliki petunjuk instalasi spesifik untuk setiap sistem operasi.",
+            "syntaxNote": "Cuplikan ini menggunakan sintaks perintah asdf v0.16+.",
+            "installPlugin": "Pasang pengaya Node.js:",
+            "setDefault": "Jadikan Node.js sebagai bawaan global:"
+          },
+          "brew": {
+            "install": "Unduh dan pasang Homebrew:"
+          },
+          "choco": {
+            "install": "Unduh dan pasang Chocolatey:"
+          },
+          "corepack": {
+            "install": "Pasang Corepack:"
+          },
+          "docker": {
+            "osSpecific": "Docker memiliki petunjuk instalasi khusus untuk setiap sistem operasi.",
+            "pullImage": "Mengambil gambar Docker Node.js:",
+            "runContainer": "Buat kontainer Node.js dan mulai sesi Shell:"
+          },
+          "fnm": {
+            "install": "Unduh dan pasang fnm:"
+          },
+          "n": {
+            "install": "Unduh dan pasang n dan Node.js:",
+            "manualInstall": "Node.js sudah terpasang ketika n-install, tapi kamu juga bisa memasang secara manual:"
+          },
+          "node": {
+            "verify": "Verifikasi versi Node.js:"
+          },
+          "npm": {
+            "verify": "Verifikasi versi npm:"
+          },
+          "nvm": {
+            "install": "Unduh dan pasang nvm:"
+          },
+          "pnpm": {
+            "install": "Unduh dan pasang pnpm:",
+            "verify": "Verifikasi versi pnpm:"
+          },
+          "yarn": {
+            "install": "Unduh dan pasang Yarn:",
+            "verify": "Verifikasi versi Yarn:"
+          }
         }
       }
     },

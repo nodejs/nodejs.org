@@ -264,6 +264,71 @@
           "asdf": "「asdf」は数多くのプログラミング言語に対応したクロスプラットフォームのバージョン管理ツールです。",
           "vp": "「Vite+」はNode.jsのバージョン管理を備えたウェブ開発のための統合ツールチェーンです。",
           "zeroinstall": "0installはクロスプラットフォーム対応の分散型パッケージマネージャです。"
+        },
+        "snippets": {
+          "common": {
+            "installNode": "Node.jsをダウンロードしてインストールする：",
+            "inLieuOfRestartingShell": "シェルを再起動する代わりに実行する",
+            "referToDocs": "詳しくは {url} にある公式ドキュメントを参照してください。",
+            "shouldPrint": "\"{version}\"が表示される。"
+          },
+          "asdf": {
+            "osSpecific": "asdfにはOSごとにそれぞれのインストール方法があります。",
+            "syntaxNote": "このスニペットではasdf v0.16以降のコマンド構文を使用します。",
+            "installPlugin": "Node.jsプラグインをインストールする：",
+            "setDefault": "グローバルのデフォルトとしてNode.jsを設定する："
+          },
+          "brew": {
+            "install": "Homebrewをダウンロードしてインストールする："
+          },
+          "choco": {
+            "install": "Chocolateyをダウンロードしてインストールする："
+          },
+          "corepack": {
+            "install": "Corepackをインストール："
+          },
+          "docker": {
+            "osSpecific": "DockerにはOSごとにそれぞれのインストール方法があります。",
+            "pullImage": "Node.jsのDockerイメージを取得する：",
+            "runContainer": "Node.jsのコンテナーを作成しシェルを起動する："
+          },
+          "fnm": {
+            "install": "fnmをダウンロードしてインストールする："
+          },
+          "n": {
+            "install": "nとNode.jsをダウンロードしてインストールする：",
+            "manualInstall": "nのインストールによってNode.jsはインストールされますが、手動でインストールもできます："
+          },
+          "node": {
+            "verify": "Node.jsのバージョンを確認する："
+          },
+          "npm": {
+            "verify": "npmのバージョンを確認する："
+          },
+          "nvm": {
+            "install": "nvmをダウンロードしてインストールする："
+          },
+          "nvmWindows": {
+            "notice": "注意：これはnvmではありません。これはWindows専用のバージョン管理ツールです。",
+            "install": "Windows専用のNVMをダウンロードしてインストールする："
+          },
+          "pnpm": {
+            "install": "pnpmをダウンロードしてインストールする：",
+            "verify": "pnpmのバージョンを確認する："
+          },
+          "vp": {
+            "install": "Vite+をダウンロードしてインストールする："
+          },
+          "yarn": {
+            "install": "Yarnをダウンロードしてインストールする：",
+            "verify": "Yarnのバージョンを確認する："
+          },
+          "zeroinstall": {
+            "install": "0installをダウンロードする：",
+            "addToPath": "PATHにNode.jsとnpmを追加する：",
+            "enableGlobal": "グローバルのパッケージインストールを有効にする：",
+            "makeRunnable": "グローバルにインストールされたコマンドを実行可能にする（永続化するにはプロファイルに追加してください）："
+          }
         }
       }
     },
