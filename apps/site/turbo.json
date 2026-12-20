@@ -25,10 +25,13 @@
     "build": {
       "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "inputs": [
-        "{app,components,hooks,layouts,middlewares,pages,providers,types,util}/**/*.{js,jsx,ts,tsx}",
+        "{app,components,hooks,layouts,pages,providers,reducers,types,util}/**/*.{js,jsx,ts,tsx}",
         "{app,components,layouts,pages,styles}/**/*.css",
-        "{next-data,scripts}/**/*.{js,mjs,ts,json}",
+        "{mdx,next-data,scripts}/**/*.{js,mjs,ts,json}",
         "{app,pages}/**/*.{mdx,md}",
+        "snippets/**/*.bash",
+        "public/**/*.json",
+        "!public/blog-data.json",
         "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": [".next/**", "!.next/cache/**"],
@@ -71,10 +74,13 @@
     "deploy": {
       "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "inputs": [
-        "{app,components,hooks,layouts,middlewares,pages,providers,types,util}/**/*.{js,jsx,ts,tsx}",
+        "{app,components,hooks,layouts,pages,providers,reducers,types,util}/**/*.{js,jsx,ts,tsx}",
         "{app,components,layouts,pages,styles}/**/*.css",
-        "{next-data,scripts}/**/*.{js,mjs,ts,json}",
+        "{mdx,next-data,scripts}/**/*.{js,mjs,ts,json}",
         "{app,pages}/**/*.{mdx,md}",
+        "snippets/**/*.bash",
+        "public/**",
+        "!public/blog-data.json",
         "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": ["build/**"],
@@ -101,18 +107,27 @@
     },
     "lint:js": {
       "inputs": [
-        "{app,components,hooks,layouts,middlewares,pages,providers,tests,types,util}/**/*.{js,jsx,ts,tsx,mjs}",
-        "{next-data,scripts}/**/*.{js,mjs,ts,json}",
-        "public/**/*.{ts,js,json}",
-        "*.{json,ts,tsx,js,mjs}"
+        "{app,components,hooks,layouts,pages,providers,reducers,tests,types,util}/**/*.{js,jsx,ts,tsx,mjs}",
+        "{mdx,next-data,scripts}/**/*.{js,mjs,ts}",
+        "*.{json,ts,tsx,js,mjs}",
+        "$TURBO_ROOT$/eslint.config.js"
       ]
     },
     "lint:css": {
-      "inputs": ["**/*.css", "!{node_modules,.next,build}/**", ".stylelint*"],
+      "inputs": [
+        "**/*.css",
+        ".stylelintrc.{mjs,js}",
+        "!**/{node_modules,.next,build,.open-next}/**"
+      ],
       "outputs": [".stylelintcache"]
     },
     "lint:md": {
-      "inputs": ["**/*.{md,mdx}", "!{node_modules,.next,build}/**"],
+      "inputs": [
+        "**/*.{md,mdx}",
+        "eslint.config.js",
+        "$TURBO_ROOT$/eslint.config.js",
+        "!**/{node_modules,.next,build,.open-next}/**"
+      ],
       "outputs": [".eslintmdcache"]
     },
     "lint:fix": {
@@ -136,10 +151,12 @@
     "test:unit": {
       "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "inputs": [
-        "{app,components,hooks,layouts,middlewares,pages,providers,tests,types,util}/**/*.{js,jsx,ts,tsx,mjs}",
+        "{app,components,hooks,layouts,pages,providers,reducers,tests,types,util}/**/*.{js,jsx,ts,tsx,mjs}",
         "{app,components,layouts,pages,styles}/**/*.css",
-        "{next-data,scripts}/**/*.{js,mjs,ts,json}",
+        "{mdx,next-data,scripts}/**/*.{js,mjs,ts,json}",
         "{app,pages}/**/*.{mdx,md}",
+        "public/**/*.json",
+        "!public/blog-data.json",
         "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": ["coverage/**", "junit.xml"]

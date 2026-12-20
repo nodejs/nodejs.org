@@ -10,13 +10,18 @@
     "lint:js": {
       "inputs": [
         "**/*.{js,jsx,ts,tsx}",
-        "!{node_modules,dist,storybook-static}/**",
         "package.json",
-        "tsconfig*.json"
+        "tsconfig*.json",
+        "$TURBO_ROOT$/eslint.config.js",
+        "!**/{node_modules,dist,storybook-static}/**"
       ]
     },
     "lint:css": {
-      "inputs": ["**/*.css", "!{node_modules,dist,storybook-static}/**"],
+      "inputs": [
+        "**/*.css",
+        ".stylelintrc.js",
+        "!**/{node_modules,dist,storybook-static}/**"
+      ],
       "outputs": [".stylelintcache"]
     },
     "lint:fix": {

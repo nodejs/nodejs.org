@@ -13,8 +13,8 @@
     "directory": "packages/remark-lint"
   },
   "scripts": {
-    "lint": "eslint \"**/*.mjs\"",
-    "lint:fix": "node --run lint -- --fix",
+    "lint:js": "eslint \"**/*.mjs\"",
+    "lint:fix": "node --run lint:js -- --fix",
     "test": "node --run test:unit",
     "test:unit": "cross-env NODE_NO_WARNINGS=1 node --experimental-test-coverage --test-coverage-exclude=\"**/{tests,__tests__}/**\" --test \"**/*.test.mjs\""
   },

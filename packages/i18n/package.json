@@ -13,8 +13,8 @@
     "directory": "packages/i18n"
   },
   "scripts": {
-    "lint": "eslint \"**/*.{js,mjs,ts}\"",
-    "lint:fix": "node --run lint -- --fix"
+    "lint:js": "eslint \"**/*.{js,mjs,ts}\"",
+    "lint:fix": "node --run lint:js -- --fix"
   },
   "devDependencies": {
     "typescript": "catalog:"
