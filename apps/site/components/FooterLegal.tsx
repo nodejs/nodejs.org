@@ -2,6 +2,10 @@ import NavItem from '@node-core/ui-components/Containers/NavBar/NavItem';
 import { useTranslations } from 'next-intl';
 
 import Link from '#site/components/Link';
+import {
+  OPENJS_FOUNDATION_NAME,
+  OPENJS_FOUNDATION_URL,
+} from '#site/next.constants.mjs';
 
 import type { FC } from 'react';
 
@@ -20,7 +24,6 @@ type LegalProps = {
  * - used directly to find the passed links from navigation.footerLinks
  */
 const RICH_TRANSLATION_KEYS = [
-  'foundationName',
   'trademarkPolicy',
   'trademarkList',
   'aiCodingAssistantsPolicy',
@@ -38,8 +41,8 @@ const FooterLegal: FC<LegalProps> = ({ footerLinks }) => {
    * Takes the footerLinks from navigation constants and returns the link based on the final part of the translation key.
    *
    * Example:     {
-      "link": "https://openjsf.org/",
-      "text": "components.containers.footer.links.foundationName"
+      "link": "https://bylaws.openjsf.org/",
+      "text": "components.containers.footer.links.bylaws"
     },
    *
    *
@@ -60,11 +63,26 @@ const FooterLegal: FC<LegalProps> = ({ footerLinks }) => {
     {} as Record<string, (text: React.ReactNode) => React.ReactNode>
   );
 
+  // The Foundation name is a trademark, so whatever a locale places within the
+  // tag is ignored. Translators still control where it appears in the sentence.
+  richComponents.foundationName = () => (
+    <Link href={OPENJS_FOUNDATION_URL}>{OPENJS_FOUNDATION_NAME}</Link>
+  );
+
   return (
     <>
       <p>{t.rich('components.containers.footer.legal', richComponents)}</p>
 
       <p>
+        <NavItem
+          type="footer"
+          href={OPENJS_FOUNDATION_URL}
+          as={Link}
+          pathname={'/'}
+        >
+          {OPENJS_FOUNDATION_NAME}
+        </NavItem>
+
         {footerLinks.map(link => (
           <NavItem
             key={link.link}
