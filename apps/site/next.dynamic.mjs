@@ -223,7 +223,7 @@ const getDynamicRouter = async () => {
     pageMetadata.openGraph.images = [
       ENABLE_STATIC_EXPORT
         ? `${defaultLocale.code}/next-data/og/announcement/Run JavaScript Everywhere`
-        : `${defaultLocale.code}/next-data/og/${data.category ?? DEFAULT_CATEGORY_OG_TYPE}/${pageMetadata.title}`,
+        : `${defaultLocale.code}/next-data/og/${data.category ?? DEFAULT_CATEGORY_OG_TYPE}/${encodeURIComponent(pageMetadata.title)}`,
     ];
 
     // Default canonical URL for the page
