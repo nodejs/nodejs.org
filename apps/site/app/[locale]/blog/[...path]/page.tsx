@@ -47,7 +47,7 @@ const getPage: FC<PageParams> = async props => {
   const [locale, pathname] = await basePage.getLocaleAndPath(path);
 
   // Verifies if the current route is a dynamic route
-  const isDynamicRoute = BLOG_DYNAMIC_ROUTES.some(r => r.includes(pathname));
+  const isDynamicRoute = BLOG_DYNAMIC_ROUTES.includes(pathname);
 
   // Gets the Markdown content and context for Blog pages
   // otherwise this is likely a blog-category or a blog post
