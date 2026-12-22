@@ -182,7 +182,6 @@ export const GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql';
  */
 export const ORAMA_DB_URLS = {
   [LEARN_URL.slice(0, -1)]: 'https://nodejs.org/learn/orama-db.json',
-  [`${DOCS_URL}latest/api`]: 'https://beta.docs.nodejs.org/orama-db.json',
 };
 
 /**

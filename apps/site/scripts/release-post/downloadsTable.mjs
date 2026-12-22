@@ -34,17 +34,22 @@ const downloadOptions = [
   {
     title: 'macOS Apple Silicon 64-bit Binary',
     templateUrl:
-      'https://nodejs.org/dist/v%version%/node-v%version%-darwin-arm64.tar.gz',
+      'https://nodejs.org/dist/v%version%/node-v%version%-darwin-arm64.tar.xz',
   },
   {
     title: 'macOS Intel 64-bit Binary',
     templateUrl:
-      'https://nodejs.org/dist/v%version%/node-v%version%-darwin-x64.tar.gz',
+      'https://nodejs.org/dist/v%version%/node-v%version%-darwin-x64.tar.xz',
   },
   {
     title: 'Linux 64-bit Binary',
     templateUrl:
       'https://nodejs.org/dist/v%version%/node-v%version%-linux-x64.tar.xz',
+  },
+  {
+    title: 'Linux 64-bit MUSL Binary',
+    templateUrl:
+      'https://nodejs.org/dist/v%version%/node-v%version%-linux-x64-musl.tar.xz',
   },
   {
     title: 'Linux PPC LE 64-bit Binary',
@@ -73,7 +78,7 @@ const downloadOptions = [
   },
   {
     title: 'Source Code',
-    templateUrl: 'https://nodejs.org/dist/v%version%/node-v%version%.tar.gz',
+    templateUrl: 'https://nodejs.org/dist/v%version%/node-v%version%.tar.xz',
   },
 ];
 
@@ -91,6 +96,11 @@ const resolveDownloads = version => {
   if (satisfies('< 16.0.0')) {
     downloads = downloads.filter(
       ver => ver.title !== 'macOS Apple Silicon 64-bit Binary'
+    );
+  }
+  if (satisfies('>= 27.0.0-alpha')) {
+    downloads = downloads.filter(
+      ver => ver.title !== 'macOS Intel 64-bit Binary'
     );
   }
 

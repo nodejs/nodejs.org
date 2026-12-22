@@ -2,6 +2,13 @@
   "$schema": "https://turbo.build/schema.json",
   "dangerouslyDisablePackageManagerCheck": true,
   "tasks": {
+    "//#lint:catalog": {
+      "inputs": [
+        "pnpm-workspace.yaml",
+        "**/package.json",
+        "scripts/check-catalog.mjs"
+      ]
+    },
     "//#lint:i18n": {
       "inputs": [".eloqnt/**", "apps/site/**", "packages/i18n/src/**"]
     },

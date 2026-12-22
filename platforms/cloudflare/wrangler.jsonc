@@ -11,6 +11,10 @@
     "directory": "../../apps/site/.open-next/assets",
     "binding": "ASSETS",
     "run_worker_first": true,
+    // OpenNext requires these with run_worker_first, so assets can't be
+    // served at paths that would skip the middleware
+    "html_handling": "none",
+    "not_found_handling": "none",
   },
   "services": [
     {

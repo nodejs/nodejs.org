@@ -28,9 +28,9 @@
   ],
   "websiteBanners": {
     "index": {
-      "startDate": "2026-12-01T23:00:00.000Z",
-      "endDate": "2026-12-10T23:00:00.000Z",
-      "text": "New security releases to be made available on Wednesday, December 9th, 2026",
+      "startDate": "2026-12-09T00:00:00.000Z",
+      "endDate": "2026-12-16T00:00:00.000Z",
+      "text": "December Security Release is available",
       "link": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
       "type": "warning"
     }

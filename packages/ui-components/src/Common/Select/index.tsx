@@ -83,8 +83,8 @@ const Select = <T extends string>({
   );
 
   const memoizedMappedValues = useMemo(() => {
-    return mappedValues.map(({ label, items }, key) => (
-      <SelectPrimitive.Group key={label?.toString() ?? key}>
+    return mappedValues.map(({ label, items }) => (
+      <SelectPrimitive.Group key={label?.toString() ?? items[0]?.value}>
         {label && (
           <SelectPrimitive.Label
             className={classNames(styles.item, styles.label)}
