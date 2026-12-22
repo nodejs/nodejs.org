@@ -35,25 +35,27 @@ const TableOfContents: FC<TableOfContentsProps> = ({
   );
 
   return (
-    <details className={classNames(styles.details, className)} {...props}>
-      <summary className={styles.summary}>
-        <ChevronRightIcon className={styles.icon} /> {summaryTitle}
-      </summary>
-      <ul className={styles.list}>
-        {filteredHeadings.map(head => (
-          <li key={head.data?.id ?? head.value}>
-            <Component
-              href={head.data?.id && `#${head.data.id}`}
-              className={classNames(styles.link, depthClasses[head.depth], {
-                [styles.codeLink]: CODE_LIKE_TYPES.has(head.data?.type ?? ''),
-              })}
-            >
-              {head.value}
-            </Component>
-          </li>
-        ))}
-      </ul>
-    </details>
+    filteredHeadings.length > 0 && (
+      <details className={classNames(styles.details, className)} {...props}>
+        <summary className={styles.summary}>
+          <ChevronRightIcon className={styles.icon} /> {summaryTitle}
+        </summary>
+        <ul className={styles.list}>
+          {filteredHeadings.map(head => (
+            <li key={head.data?.id ?? head.value}>
+              <Component
+                href={head.data?.id && `#${head.data.id}`}
+                className={classNames(styles.link, depthClasses[head.depth], {
+                  [styles.codeLink]: CODE_LIKE_TYPES.has(head.data?.type ?? ''),
+                })}
+              >
+                {head.value}
+              </Component>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )
   );
 };
 
