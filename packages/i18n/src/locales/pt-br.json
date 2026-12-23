@@ -4,7 +4,6 @@
       "footer": {
         "legal": "Copyright <foundationName>OpenJS Foundation</foundationName> e colaboradores do Node.js. Todos os direitos reservados. A <foundationName>OpenJS Foundation</foundationName> possui e utiliza marcas registradas. Para consultar a lista de marcas registradas da <foundationName>OpenJS Foundation</foundationName>, acesse nossa <trademarkPolicy>Política de Marcas Registradas</trademarkPolicy> e a <trademarkList>Lista de Marcas Registradas</trademarkList>. Marcas registradas e logotipos não indicados na <trademarkList>lista de marcas registradas da OpenJS Foundation</trademarkList> são marcas comerciais™ ou marcas registradas® de seus respectivos titulares. O uso dessas marcas não implica qualquer vínculo ou endosso porparte de seus titulares.",
         "links": {
-          "foundationName": "OpenJS Foundation",
           "termsOfUse": "Termos de Uso",
           "privacyPolicy": "Política de Privacidade",
           "bylaws": "Estatuto",
