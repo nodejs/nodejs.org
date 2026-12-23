@@ -178,11 +178,18 @@ export const OPENCOLLECTIVE_MEMBERS_URL =
 export const GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql';
 
 /**
- * Orama DB URLs for the Learn and API sections of the website
+ * Orama DB URLs for the sections of the website that are built elsewhere
  */
 export const ORAMA_DB_URLS = {
   [LEARN_URL.slice(0, -1)]: 'https://nodejs.org/learn/orama-db.json',
 };
+
+/**
+ * The search entries of the pages that are part of this repository
+ *
+ * @see ./scripts/search-data
+ */
+export const SEARCH_DATA_URL = `${BASE_PATH}/search-data.json`;
 
 /**
  * The Carbon Ads JSON API endpoint (suffixed with `{zone}.json`)
