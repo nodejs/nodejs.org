@@ -1,6 +1,7 @@
 'use client';
 
 import SearchBox from '@node-core/ui-components/Common/Search';
+import { defaultLocale } from '@node-core/website-i18n';
 import { create, insertMultiple, search } from '@orama/orama';
 import { useLocale, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -40,35 +41,51 @@ export const addPrefixToDocs = <T extends SerializedOramaDb>(
   };
 };
 
+const fetchJson = async <T,>(url: string): Promise<T> => {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${url}: ${response.status}`);
+  }
+
+  return response.json() as Promise<T>;
+};
+
 const loadExternalDocs = async (
   prefix: string,
   url: string
 ): Promise<Array<OramaDoc>> => {
-  const response = await fetch(url);
-  const db = (await response.json()) as SerializedOramaDb;
+  const db = await fetchJson<SerializedOramaDb>(url);
 
   return Object.values(addPrefixToDocs(db, prefix).docs.docs);
 };
 
 const loadSiteDocs = async (locale: string): Promise<Array<OramaDoc>> => {
-  const response = await fetch(SEARCH_DATA_URL);
-  const entries = (await response.json()) as Array<SearchEntry>;
+  const entries = await fetchJson<Array<SearchEntry>>(SEARCH_DATA_URL);
 
-  return entries.map(entry => ({
-    ...entry,
-    href: `${BASE_PATH}/${locale}${entry.href}`,
-  }));
+  return entries.map(entry => {
+    // The anchors are generated from the English headings,
+    // and do not exist on pages with translated headings
+    const href =
+      locale === defaultLocale.code ? entry.href : entry.href.split('#')[0];
+
+    return { ...entry, href: `${BASE_PATH}/${locale}${href}` };
+  });
 };
 
 const loadOrama = async (db: AnyOrama, locale: string): Promise<void> => {
-  const docs = await Promise.all([
+  const results = await Promise.allSettled([
     loadSiteDocs(locale),
     ...Object.entries(ORAMA_DB_URLS).map(([prefix, url]) =>
       loadExternalDocs(prefix, url)
     ),
   ]);
 
-  await insertMultiple(db, docs.flat() as Array<never>);
+  const docs = results.flatMap(result =>
+    result.status === 'fulfilled' ? result.value : []
+  );
+
+  await insertMultiple(db, docs as Array<never>);
 };
 
 export const useOrama = (locale: string) =>
@@ -76,10 +93,10 @@ export const useOrama = (locale: string) =>
     let loadPromise: Promise<void> | null = null;
 
     const db = create({
+      // `href` is left out, as searches would otherwise match parts of the URL
       schema: {
         title: 'string',
         description: 'string',
-        href: 'string',
         siteSection: 'string',
       },
     });
