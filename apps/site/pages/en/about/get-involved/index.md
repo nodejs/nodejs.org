@@ -7,6 +7,10 @@ layout: about
 
 If you are interested in getting involved with the Node.js community, there are many ways to do so. The Node.js project is a large and diverse community with many ways to contribute beyond just writing code.
 
+## Sponsor Node.js
+
+You can support the Node.js project financially through [Open Collective](https://opencollective.com/nodejs) or [GitHub Sponsors](https://github.com/sponsors/nodejs).
+
 ## Community Discussion
 
 - The [`nodejs/node` GitHub repository](https://github.com/nodejs/node/issues) is the place to discuss Node.js core features and reporting issues.
