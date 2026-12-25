@@ -28,10 +28,6 @@
   },
   "footerLinks": [
     {
-      "link": "https://openjsf.org/",
-      "text": "components.containers.footer.links.foundationName"
-    },
-    {
       "link": "https://ai-coding-assistants-policy.openjsf.org/",
       "text": "components.containers.footer.links.aiCodingAssistantsPolicy"
     },

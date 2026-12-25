@@ -12,7 +12,6 @@
       "footer": {
         "legal": "حقوق النشر محفوظة لـ <foundationName>OpenJS Foundation</foundationName> ومساهمي Node.js. جميع الحقوق محفوظة. لدى <foundationName>OpenJS Foundation</foundationName> علامات تجارية مسجلة وتستخدم علامات تجارية. للاطلاع على قائمة العلامات التجارية الخاصة بـ <foundationName>OpenJS Foundation</foundationName>، راجع <trademarkPolicy>سياسة العلامات التجارية</trademarkPolicy> و<trademarkList>قائمة العلامات التجارية</trademarkList>. العلامات التجارية والشعارات غير المذكورة في <trademarkList>قائمة العلامات التجارية الخاصة بـ OpenJS Foundation</trademarkList> هي علامات تجارية™ أو علامات تجارية مسجلة® لمالكيها. لا يعني استخدامها وجود أي ارتباط بها أو تأييد منها.",
         "links": {
-          "foundationName": "OpenJS Foundation",
           "aiCodingAssistantsPolicy": "سياسة مساعدي البرمجة بالذكاء الاصطناعي (AI Coding Assistants)",
           "termsOfUse": "شروط الاستخدام",
           "privacyPolicy": "سياسة الخصوصية",
