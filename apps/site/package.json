@@ -23,7 +23,7 @@
     "serve": "node --run dev",
     "start": "cross-env NODE_NO_WARNINGS=1 next start",
     "test": "node --run test:unit",
-    "test:unit": "cross-env NODE_NO_WARNINGS=1 node --experimental-test-coverage --test-coverage-exclude=**/*.test.* --experimental-test-module-mocks --enable-source-maps --import=global-jsdom/register --import=tsx --import=tests/setup.jsx --test **/*.test.*",
+    "test:unit": "cross-env NODE_NO_WARNINGS=1 node --experimental-test-coverage --test-coverage-exclude=**/*.test.* --experimental-test-module-mocks --no-experimental-webstorage --enable-source-maps --import=global-jsdom/register --import=tsx --import=tests/setup.jsx --test **/*.test.*",
     "test:unit:watch": "node --run test:unit -- --watch"
   },
   "dependencies": {
@@ -136,6 +136,6 @@
     ]
   },
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   }
 }
