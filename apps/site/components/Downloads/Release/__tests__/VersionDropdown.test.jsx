@@ -15,11 +15,11 @@ const Select = mock.fn(() => null);
 let pathname;
 
 mock.module('@node-core/ui-components/Common/Select/NoScriptSelect', {
-  defaultExport: Select,
+  exports: { default: Select },
 });
 
 mock.module('#site/navigation.mjs', {
-  namedExports: {
+  exports: {
     redirect,
     usePathname: () => pathname,
   },

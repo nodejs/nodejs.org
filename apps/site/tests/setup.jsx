@@ -6,7 +6,7 @@ import { mock } from 'node:test';
 import '../../../tests/setup.mjs';
 
 mock.module('next-intl', {
-  namedExports: {
+  exports: {
     useTranslations: () => key => key,
     useLocale: () => 'en',
 
@@ -21,7 +21,7 @@ mock.module('next-intl', {
 });
 
 mock.module('next-intl/navigation', {
-  namedExports: {
+  exports: {
     createNavigation: () => ({
       Link: props => <a {...props} onClick={e => e.preventDefault()} />,
     }),

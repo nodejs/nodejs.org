@@ -4,7 +4,7 @@ import { beforeEach, describe, it, mock } from 'node:test';
 import { act, render } from '@testing-library/react';
 
 mock.module('next/navigation', {
-  namedExports: { usePathname: () => '/en/about' },
+  exports: { usePathname: () => '/en/about' },
 });
 
 const { default: useCarbonAd } = await import('#site/hooks/useCarbonAd');

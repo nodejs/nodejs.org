@@ -62,7 +62,7 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": ">=v24.11.0",
+      "version": ">=v24.15.0",
       "onFail": "error"
     },
     "packageManager": {

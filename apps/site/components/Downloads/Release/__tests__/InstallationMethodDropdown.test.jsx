@@ -11,7 +11,7 @@ let setOS;
 let setVersion;
 
 mock.module('@node-core/ui-components/Common/Select', {
-  defaultExport: Select,
+  exports: { default: Select },
 });
 
 const { default: InstallationMethodDropdown } =

@@ -18,20 +18,22 @@ const defaultHighlighter = new URL('../index.mjs', import.meta.url).pathname;
 
 // Simplified mocks - only mock what's actually needed
 mock.module('../index.mjs', {
-  defaultExport: () => ({ highlightToHast: mock.fn(() => ({ children: [] })) }),
+  exports: {
+    default: () => ({ highlightToHast: mock.fn(() => ({ children: [] })) }),
+  },
 });
 
 mock.module('classnames', {
-  defaultExport: (...args) => args.filter(Boolean).join(' '),
+  exports: { default: (...args) => args.filter(Boolean).join(' ') },
 });
 
 mock.module('hast-util-to-string', {
-  namedExports: { toString: () => 'code' },
+  exports: { toString: () => 'code' },
 });
 
 const mockVisit = mock.fn();
 mock.module('unist-util-visit', {
-  namedExports: { visit: mockVisit, SKIP: Symbol() },
+  exports: { visit: mockVisit, SKIP: Symbol() },
 });
 
 describe('rehypeShikiji', async () => {
