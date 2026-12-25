@@ -9,11 +9,11 @@ const context = {
 };
 
 mock.module('next-intl/server', {
-  namedExports: { getTranslations: async () => key => key },
+  exports: { getTranslations: async () => key => key },
 });
 
 mock.module('#site/client-context', {
-  namedExports: { getClientContext: () => context },
+  exports: { getClientContext: () => context },
 });
 
 const { default: Sidebar } = await import('..');

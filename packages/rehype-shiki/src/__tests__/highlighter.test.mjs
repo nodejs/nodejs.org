@@ -11,24 +11,28 @@ const mockShiki = {
 const SPECIAL_LANGS = ['text', 'plaintext', 'txt', 'ansi'];
 
 mock.module('@shikijs/core', {
-  namedExports: {
+  exports: {
     createHighlighterCoreSync: () => mockShiki,
     isSpecialLang: lang => SPECIAL_LANGS.includes(lang),
   },
 });
 
 mock.module('@shikijs/engine-javascript', {
-  namedExports: { createJavaScriptRegexEngine: () => ({}) },
+  exports: { createJavaScriptRegexEngine: () => ({}) },
 });
 
 mock.module('shiki/themes/nord.mjs', {
-  defaultExport: { name: 'nord', colors: { 'editor.background': '#2e3440' } },
+  exports: {
+    default: { name: 'nord', colors: { 'editor.background': '#2e3440' } },
+  },
 });
 
 mock.module('shiki/themes/github-light-default.mjs', {
-  defaultExport: {
-    name: 'github-light-default',
-    colors: { 'editor.background': '#fff' },
+  exports: {
+    default: {
+      name: 'github-light-default',
+      colors: { 'editor.background': '#fff' },
+    },
   },
 });
 

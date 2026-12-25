@@ -11,7 +11,7 @@ describe('ThemeProvider', () => {
     );
 
     t.mock.module('next-themes', {
-      namedExports: {
+      exports: {
         ThemeProvider: mockFn,
       },
     });
