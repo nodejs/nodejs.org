@@ -5,6 +5,7 @@
     "build": {
       "dependsOn": [
         "@node-core/website#build:blog-data",
+        "@node-core/website#build:search-data",
         "@node-core/rehype-shiki#build",
         "@node-core/remark-lint#build",
         "@node-core/ui-components#build",

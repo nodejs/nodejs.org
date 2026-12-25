@@ -17,3 +17,4 @@ export * from './userAgent';
 export * from './vulnerabilities';
 export * from './page';
 export * from './supporters';
+export * from './search';

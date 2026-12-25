@@ -5,6 +5,7 @@
     "dev": {
       "dependsOn": [
         "build:blog-data",
+        "build:search-data",
         "@node-core/rehype-shiki#build",
         "@node-core/remark-lint#build",
         "@node-core/ui-components#build",
@@ -31,6 +32,7 @@
     "build": {
       "dependsOn": [
         "build:blog-data",
+        "build:search-data",
         "@node-core/rehype-shiki#build",
         "@node-core/remark-lint#build",
         "@node-core/ui-components#build",
@@ -156,6 +158,20 @@
         "TURBO_CACHE",
         "TURBO_TELEMETRY_DISABLED",
         "TURBOPACK_STATS",
+        "ENABLE_EXPERIMENTAL_COREPACK"
+      ]
+    },
+    "build:search-data": {
+      "inputs": [
+        "pages/en/**/*.{mdx,md}",
+        "!pages/en/blog/**",
+        "scripts/search-data/**/*.mjs",
+        "next.helpers.mjs"
+      ],
+      "outputs": ["public/search-data.json"],
+      "env": [
+        "TURBO_CACHE",
+        "TURBO_TELEMETRY_DISABLED",
         "ENABLE_EXPERIMENTAL_COREPACK"
       ]
     },
