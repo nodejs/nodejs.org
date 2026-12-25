@@ -31,7 +31,6 @@ const SearchResultsWrapper: FC<SearchResultsWrapperProps> = ({
           searchParams={{
             term: searchTerm ?? '',
             limit: 25,
-            threshold: 0,
             boost: {
               pageSectionTitle: 4,
               pageSectionContent: 2.5,
