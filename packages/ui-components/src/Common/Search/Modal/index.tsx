@@ -11,12 +11,14 @@ import styles from './index.module.css';
 type SearchModalProps = {
   client: OramaCloud | null;
   placeholder: string;
+  openShortcutLabel?: string;
 } & ComponentProps<typeof SearchInput>;
 
 const SearchModal: FC<PropsWithChildren<SearchModalProps>> = ({
   children,
   client,
   placeholder,
+  openShortcutLabel,
 }) => (
   <div className={styles.searchboxContainer}>
     <Modal.Root>
@@ -31,7 +33,11 @@ const SearchModal: FC<PropsWithChildren<SearchModalProps>> = ({
           {placeholder}
         </div>
 
-        <span className={styles.searchButtonShortcut}>⌘ K</span>
+        {openShortcutLabel && (
+          <span className={styles.searchButtonShortcut}>
+            {openShortcutLabel}
+          </span>
+        )}
       </Modal.Trigger>
 
       <Modal.Wrapper
