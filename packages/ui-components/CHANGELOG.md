@@ -1,5 +1,13 @@
 # @node-core/ui-components
 
+## 1.9.1
+
+### Patch Changes
+
+- [#9411](https://github.com/nodejs/nodejs.org/pull/9411) [`0a4bf26`](https://github.com/nodejs/nodejs.org/commit/0a4bf266f88b4292c16057b19dbc95ffd8e2f80c) Thanks [@bmuenzenmeyer](https://github.com/bmuenzenmeyer)! - Selective rollback of beta docs in nav
+
+- [#9416](https://github.com/nodejs/nodejs.org/pull/9416) [`3a8ac20`](https://github.com/nodejs/nodejs.org/commit/3a8ac2013b1f7a3808aacde5220171ed76bd52b9) Thanks [@sel-hamr](https://github.com/sel-hamr)! - `TableOfContents` renders nothing when no heading falls within its depth range, instead of an "On this page" disclosure that opens onto an empty panel.
+
 ## 1.9.0
 
 ### Minor Changes
