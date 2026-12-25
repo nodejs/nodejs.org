@@ -153,6 +153,10 @@
           "link": "https://github.com/nodejs/node/blob/main/CONTRIBUTING.md",
           "label": "components.navigation.getInvolved.links.contribute"
         },
+        "sponsor": {
+          "link": "/about/get-involved#sponsor-nodejs",
+          "label": "components.navigation.getInvolved.links.sponsor"
+        },
         "codeOfConduct": {
           "link": "https://github.com/nodejs/admin/blob/main/CODE_OF_CONDUCT.md",
           "label": "components.navigation.getInvolved.links.codeOfConduct"
