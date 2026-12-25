@@ -571,10 +571,6 @@ importers:
       unist-util-visit:
         specifier: 'catalog:'
         version: 5.2.0
-    devDependencies:
-      cross-env:
-        specifier: 'catalog:'
-        version: 10.1.0
 
   packages/remark-lint:
     dependencies:
