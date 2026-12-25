@@ -30,7 +30,7 @@ catalog:
   '@radix-ui/react-tooltip': ^1.4.1
   '@tailwindcss/postcss': ~4.3.5
   '@testing-library/user-event': ~14.6.13
-  '@types/node': ^24.19.2
+  '@types/node': ^26.6.12
   '@types/react': ^19.3.0
   classnames: ~2.5.1
   cross-env: ^10.1.0
