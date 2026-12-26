@@ -103,4 +103,133 @@ describe('rehypeShikiji', async () => {
     (await rehypeShikiji())(mockTree);
     assert.strictEqual(parent.children.length, 1);
   });
+
+  const createPre = (lang, displayName) => ({
+    type: 'element',
+    tagName: 'pre',
+    children: [
+      {
+        type: 'element',
+        tagName: 'code',
+        ...(displayName && { data: { meta: `displayName="${displayName}"` } }),
+        properties: { className: [`language-${lang}`] },
+        children: [],
+      },
+    ],
+  });
+
+  const mockHighlighter = {
+    highlightToHast: mock.fn((_code, lang) => ({
+      children: [
+        {
+          type: 'element',
+          tagName: 'pre',
+          properties: { class: `shiki language-${lang}` },
+          children: [],
+        },
+      ],
+    })),
+  };
+
+  const mockRootVisit = () => {
+    mockVisit.mock.mockImplementation((root, selector, visitor) => {
+      if (selector === 'element') {
+        for (let i = 0; i < root.children.length; i++) {
+          const child = root.children[i];
+          if (child.type === 'element') {
+            visitor(child, i, root);
+          }
+        }
+      }
+    });
+  };
+
+  it('splits sequential code blocks into separate CodeTabs when languages repeat', async () => {
+    const tree = {
+      type: 'root',
+      children: [
+        createPre('cjs'),
+        { type: 'text', value: '\n' },
+        createPre('mjs'),
+        { type: 'text', value: '\n' },
+        createPre('cjs'),
+        { type: 'text', value: '\n' },
+        createPre('mjs'),
+      ],
+    };
+
+    mockRootVisit();
+
+    (await rehypeShikiji({ highlighter: mockHighlighter }))(tree);
+
+    assert.strictEqual(tree.children.length, 2);
+    assert.strictEqual(tree.children[0].tagName, 'CodeTabs');
+    assert.strictEqual(tree.children[0].properties.languages, 'cjs|mjs');
+    assert.strictEqual(tree.children[1].tagName, 'CodeTabs');
+    assert.strictEqual(tree.children[1].properties.languages, 'cjs|mjs');
+  });
+
+  it('does not merge consecutive same-language blocks without displayName', async () => {
+    const tree = {
+      type: 'root',
+      children: [
+        createPre('js'),
+        { type: 'text', value: '\n' },
+        createPre('js'),
+      ],
+    };
+
+    mockRootVisit();
+
+    (await rehypeShikiji({ highlighter: mockHighlighter }))(tree);
+
+    assert.strictEqual(tree.children.length, 3);
+    assert.strictEqual(tree.children[0].tagName, 'pre');
+    assert.strictEqual(tree.children[2].tagName, 'pre');
+  });
+
+  it('groups same-language blocks when displayNames are distinct', async () => {
+    const tree = {
+      type: 'root',
+      children: [
+        createPre('js', 'Server'),
+        { type: 'text', value: '\n' },
+        createPre('js', 'Tests'),
+      ],
+    };
+
+    mockRootVisit();
+
+    (await rehypeShikiji({ highlighter: mockHighlighter }))(tree);
+
+    assert.strictEqual(tree.children.length, 1);
+    assert.strictEqual(tree.children[0].tagName, 'CodeTabs');
+    assert.strictEqual(tree.children[0].properties.languages, 'js|js');
+    assert.strictEqual(
+      tree.children[0].properties.displayNames,
+      'Server|Tests'
+    );
+  });
+
+  it('leaves a trailing repeated-language block standalone after a grouped pair', async () => {
+    const tree = {
+      type: 'root',
+      children: [
+        createPre('cjs'),
+        { type: 'text', value: '\n' },
+        createPre('mjs'),
+        { type: 'text', value: '\n' },
+        createPre('cjs'),
+      ],
+    };
+
+    mockRootVisit();
+
+    (await rehypeShikiji({ highlighter: mockHighlighter }))(tree);
+
+    assert.strictEqual(tree.children.length, 2);
+    assert.strictEqual(tree.children[0].tagName, 'CodeTabs');
+    assert.strictEqual(tree.children[0].properties.languages, 'cjs|mjs');
+    assert.strictEqual(tree.children[1].tagName, 'pre');
+  });
 });
