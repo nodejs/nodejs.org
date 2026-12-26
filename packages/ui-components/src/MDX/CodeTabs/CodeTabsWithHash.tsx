@@ -6,9 +6,8 @@ import { useCallback, useMemo } from 'react';
 import CodeTabs from '#ui/Common/CodeTabs';
 import { useHashContext } from '#ui/contexts/HashContext';
 
+import type MDXCodeTabs from './index';
 import type { ComponentProps, FC } from 'react';
-
-import MDXCodeTabs from './index';
 
 type CodeTabsWithHashProps = ComponentProps<typeof MDXCodeTabs> & {
   groupId: string;

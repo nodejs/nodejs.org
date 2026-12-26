@@ -2,8 +2,20 @@
   "$schema": "https://turbo.build/schema.json",
   "extends": ["//"],
   "tasks": {
+    "lint": {
+      "dependsOn": ["lint:js"],
+      "inputs": ["package.json", "turbo.json"],
+      "description": "Invoked by root `lint`; run locally: `pnpm -F @node-core/rehype-shiki turbo lint`"
+    },
     "lint:js": {
-      "inputs": ["src/**/*.mjs"]
+      "inputs": [
+        "**/*.mjs",
+        "eslint.config.js",
+        "$TURBO_ROOT$/eslint.config.js",
+        "package.json",
+        "tsconfig*.json",
+        "!**/node_modules/**"
+      ]
     },
     "lint:fix": {
       "cache": false
@@ -12,7 +24,7 @@
       "cache": false
     },
     "test:unit": {
-      "inputs": ["src/**/*.mjs"]
+      "inputs": ["**/*.{mjs,css}", "package.json", "!**/node_modules/**"]
     }
   }
 }

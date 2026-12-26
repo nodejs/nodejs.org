@@ -2,6 +2,7 @@
   "name": "@node-core/ui-components",
   "version": "1.9.0",
   "type": "module",
+  "types": "./dist/types.d.ts",
   "exports": {
     "./*": {
       "types": [
@@ -25,27 +26,52 @@
       "./src/*/index.ts"
     ]
   },
+  "imports": {
+    "#ui/*": {
+      "types": [
+        "./src/*",
+        "./src/*.tsx",
+        "./src/*/index.tsx",
+        "./src/*.ts",
+        "./src/*/index.ts"
+      ],
+      "source": [
+        "./src/*",
+        "./src/*.tsx",
+        "./src/*/index.tsx",
+        "./src/*.ts",
+        "./src/*/index.ts"
+      ],
+      "default": [
+        "./dist/*",
+        "./dist/*.js",
+        "./dist/*/index.js"
+      ]
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/nodejs/nodejs.org",
     "directory": "packages/ui-components"
   },
   "scripts": {
-    "build": "node --run build:ts && node --run build:css",
+    "clean:ts-output": "rimraf dist",
+    "build": "node --run clean:ts-output && concurrently --kill-others-on-fail \"node --run build:ts\" \"node --run build:css\"",
+    "postbuild": "node ../../scripts/copy-d-css.ts",
     "build:css": "postcss --dir dist --base src \"src/**/*.module.css\" src/styles/index.css",
-    "build:ts": "tsc",
+    "build:ts": "tsc --project tsconfig.src.json --noEmit false --declarationMap false",
     "build:watch": "concurrently -k \"node --run build:ts -- --watch\" \"node --run build:css -- --watch\"",
-    "lint": "node --run lint:js && node --run lint:css",
     "lint:css": "stylelint \"**/*.css\" --allow-empty-input --cache --cache-strategy=content --cache-location=.stylelintcache",
     "lint:css:fix": "node --run lint:css -- --fix",
-    "lint:fix": "node --run lint:js:fix && node --run lint:css:fix",
     "lint:js": "eslint \"**/*.{js,mjs,ts,tsx}\"",
     "lint:js:fix": "node --run lint:js -- --fix",
-    "lint:types": "tsc --noEmit",
+    "lint:types": "tsc --build",
+    "lint:pkg": "publint --level error",
+    "prepublishOnly": "node --run lint:pkg",
     "storybook": "cross-env NODE_NO_WARNINGS=1 storybook dev -p 6006 --quiet",
     "storybook:build": "cross-env NODE_NO_WARNINGS=1 storybook build --quiet --webpack-stats-json",
     "test": "node --run test:unit",
-    "test:unit": "cross-env NODE_NO_WARNINGS=1 node --conditions=source --experimental-test-coverage --test-coverage-exclude=**/*.test.* --enable-source-maps --import=global-jsdom/register --import=tsx --import=../../tests/setup.mjs --test **/*.test.*",
+    "test:unit": "cross-env NODE_NO_WARNINGS=1 node --conditions=source --experimental-test-coverage --test-coverage-exclude=\"**/{tests,__tests__}/**\" --enable-source-maps --import=global-jsdom/register --import=tsx --import=../../tests/setup.mjs --test \"**/*.test.{js,jsx,ts,tsx,mjs}\"",
     "test:unit:watch": "node --run test:unit -- --watch"
   },
   "dependencies": {
@@ -85,6 +111,8 @@
     "postcss-calc": "catalog:",
     "postcss-cli": "^12.0.0",
     "postcss-loader": "8.2.2",
+    "publint": "catalog:",
+    "rimraf": "catalog:",
     "storybook": "~10.6.9",
     "style-loader": "4.0.0",
     "stylelint": "catalog:",
@@ -94,29 +122,6 @@
     "tailwindcss": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
-  },
-  "imports": {
-    "#ui/*": {
-      "types": [
-        "./src/*",
-        "./src/*.tsx",
-        "./src/*/index.tsx",
-        "./src/*.ts",
-        "./src/*/index.ts"
-      ],
-      "source": [
-        "./src/*",
-        "./src/*.tsx",
-        "./src/*/index.tsx",
-        "./src/*.ts",
-        "./src/*/index.ts"
-      ],
-      "default": [
-        "./dist/*",
-        "./dist/*.js",
-        "./dist/*/index.js"
-      ]
-    }
   },
   "files": [
     "dist/**",

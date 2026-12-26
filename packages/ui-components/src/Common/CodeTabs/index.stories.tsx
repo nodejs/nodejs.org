@@ -40,8 +40,8 @@ server.listen(port, hostname, () => {
 });`;
 
 const boxProps = {
-  onCopy: console.log,
-  buttonContent: '[Button Text]',
+  copyButtonLabel: 'Copy',
+  copiedButtonLabel: 'Copied',
 };
 
 const TabsContent: FC = () => (

@@ -5,10 +5,7 @@
     "build": {
       "dependsOn": [
         "@node-core/website#build:blog-data",
-        "@node-core/rehype-shiki#build",
-        "@node-core/remark-lint#build",
-        "@node-core/ui-components#build",
-        "@node-core/website-i18n#build"
+        "@node-core/ui-components#build"
       ]
     },
     "lint:types": {

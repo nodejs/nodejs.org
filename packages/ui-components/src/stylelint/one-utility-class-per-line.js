@@ -1,6 +1,6 @@
 import stylelint from 'stylelint';
 
-import { indentClassNames } from './utils.mjs';
+import { indentClassNames } from './utils.js';
 
 const {
   createPlugin,
@@ -17,7 +17,7 @@ const messages = ruleMessages(name, {
 });
 
 const meta = {
-  url: 'https://github.com/nodejs/nodejs.org/blob/main/COLLABORATOR_GUIDE.md#styling-a-component',
+  url: 'https://github.com/nodejs/nodejs.org/blob/main/docs/creating-components.md#styling-components',
   fixable: true,
 };
 

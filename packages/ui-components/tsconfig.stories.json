@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.src.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "tsBuildInfoFile": "dist/tsconfig.stories.tsbuildinfo"
+  },
+  "include": ["./**/*.stories.tsx"],
+  "exclude": []
+}

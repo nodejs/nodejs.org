@@ -1,11 +1,13 @@
-import platformConfig from '#platform/playwright.config.mjs';
 import { defineConfig, devices } from '@playwright/test';
+
+import platformConfig from '#platform/playwright.config.mjs';
 
 const isCI = !!process.env.CI;
 
 // https://playwright.dev/docs/test-configuration
 export default defineConfig({
   testDir: './tests/e2e',
+  tsconfig: './tsconfig.playwright.json',
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,

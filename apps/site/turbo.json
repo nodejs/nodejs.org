@@ -3,13 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "dev": {
-      "dependsOn": [
-        "build:blog-data",
-        "@node-core/rehype-shiki#build",
-        "@node-core/remark-lint#build",
-        "@node-core/ui-components#build",
-        "@node-core/website-i18n#build"
-      ],
+      "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "cache": false,
       "persistent": true,
       "env": [
@@ -29,19 +23,16 @@
       ]
     },
     "build": {
-      "dependsOn": [
-        "build:blog-data",
-        "@node-core/rehype-shiki#build",
-        "@node-core/remark-lint#build",
-        "@node-core/ui-components#build",
-        "@node-core/website-i18n#build"
-      ],
+      "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "inputs": [
-        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx}",
+        "{app,components,hooks,layouts,pages,providers,reducers,types,util}/**/*.{js,jsx,ts,tsx}",
         "{app,components,layouts,pages,styles}/**/*.css",
-        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{mdx,next-data,scripts}/**/*.{js,mjs,ts,json}",
         "{app,pages}/**/*.{mdx,md}",
-        "*.{md,mdx,json,ts,tsx,mjs,yml}"
+        "snippets/**/*.bash",
+        "public/**/*.json",
+        "!public/blog-data.json",
+        "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": [".next/**", "!.next/cache/**"],
       "env": [
@@ -81,14 +72,18 @@
       ]
     },
     "deploy": {
+      "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "inputs": [
-        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx}",
+        "{app,components,hooks,layouts,pages,providers,reducers,types,util}/**/*.{js,jsx,ts,tsx}",
         "{app,components,layouts,pages,styles}/**/*.css",
-        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{mdx,next-data,scripts}/**/*.{js,mjs,ts,json}",
         "{app,pages}/**/*.{mdx,md}",
-        "*.{md,mdx,json,ts,tsx,mjs,yml}"
+        "snippets/**/*.bash",
+        "public/**",
+        "!public/blog-data.json",
+        "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
-      "outputs": [".next/**", "!.next/cache/**"],
+      "outputs": ["build/**"],
       "env": [
         "VERCEL",
         "VERCEL_URL",
@@ -105,51 +100,72 @@
         "TURBOPACK_STATS"
       ]
     },
+    "lint": {
+      "dependsOn": ["lint:js", "lint:css", "lint:md"],
+      "inputs": ["package.json", "turbo.json"],
+      "description": "Invoked by root `lint`; run locally: `pnpm -F @node-core/website turbo lint`"
+    },
     "lint:js": {
       "inputs": [
-        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx,mjs}",
-        "{next-data,scripts,i18n}/**/*.{mjs,json}",
-        "public/**/*.{ts,js,json}",
-        "*.{json,ts,tsx}"
+        "{app,components,hooks,layouts,pages,providers,reducers,tests,types,util}/**/*.{js,jsx,ts,tsx,mjs}",
+        "{mdx,next-data,scripts}/**/*.{js,mjs,ts}",
+        "*.{json,ts,tsx,js,mjs}",
+        "$TURBO_ROOT$/eslint.config.js"
       ]
     },
-    "lint:md": {
-      "inputs": ["{app,pages}/**/*.{md,mdx}", "*.{md,mdx}"],
-      "outputs": [".eslintmdcache"]
-    },
     "lint:css": {
-      "inputs": ["{app,components,layouts,pages,styles}/**/*.css"],
+      "inputs": [
+        "**/*.css",
+        ".stylelintrc.{mjs,js}",
+        "!**/{node_modules,.next,build,.open-next}/**"
+      ],
       "outputs": [".stylelintcache"]
     },
+    "lint:md": {
+      "inputs": [
+        "**/*.{md,mdx}",
+        "eslint.config.js",
+        "$TURBO_ROOT$/eslint.config.js",
+        "!**/{node_modules,.next,build,.open-next}/**"
+      ],
+      "outputs": [".eslintmdcache"]
+    },
     "lint:fix": {
+      "dependsOn": ["lint:js:fix", "lint:css:fix", "lint:md:fix"],
+      "description": "Invoked by root `lint:fix`; run locally: `pnpm turbo lint:fix`",
       "cache": false
     },
+    "lint:js:fix": { "cache": false },
+    "lint:css:fix": { "cache": false },
+    "lint:md:fix": { "cache": false },
     "lint:types": {
-      "dependsOn": ["build:blog-data"],
+      "dependsOn": ["build:blog-data", "typegen"],
       "cache": false
     },
     "format": {
       "cache": false
     },
+    "typegen": {
+      "cache": false
+    },
     "test:unit": {
-      "dependsOn": [
-        "build:blog-data",
-        "@node-core/rehype-shiki#build",
-        "@node-core/remark-lint#build",
-        "@node-core/ui-components#build",
-        "@node-core/website-i18n#build"
-      ],
+      "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
       "inputs": [
-        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx,mjs}",
+        "{app,components,hooks,layouts,pages,providers,reducers,tests,types,util}/**/*.{js,jsx,ts,tsx,mjs}",
         "{app,components,layouts,pages,styles}/**/*.css",
-        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{mdx,next-data,scripts}/**/*.{js,mjs,ts,json}",
         "{app,pages}/**/*.{mdx,md}",
-        "*.{md,mdx,json,ts,tsx,mjs,yml}"
+        "public/**/*.json",
+        "!public/blog-data.json",
+        "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": ["coverage/**", "junit.xml"]
     },
     "build:blog-data": {
-      "inputs": ["{pages}/**/*.{mdx,md}"],
+      "inputs": [
+        "pages/**/*.{mdx,md}",
+        "scripts/blog-data/**/*.{js,mjs,ts,json}"
+      ],
       "outputs": ["public/blog-data.json"],
       "env": [
         "VERCEL_URL",

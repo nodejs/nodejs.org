@@ -6,31 +6,42 @@
       "inputs": [
         "pnpm-workspace.yaml",
         "**/package.json",
-        "scripts/check-catalog.mjs"
+        "scripts/check-catalog.mjs",
+        "!**/{node_modules,.next,.open-next,build,dist,storybook-static}/**"
       ]
     },
     "//#lint:i18n": {
-      "inputs": [".eloqnt/**", "apps/site/**", "packages/i18n/src/**"]
+      "inputs": [
+        ".eloqnt/**",
+        "apps/site/**",
+        "packages/i18n/src/**",
+        "!apps/site/**/{node_modules,.next,.open-next,build,dist}/**",
+        "!apps/site/{.stylelintcache,.eslintmdcache,.prettiercache}"
+      ]
     },
     "//#prettier": {
       "outputs": [".prettiercache"]
     },
     "//#prettier:fix": {
-      "outputs": [".prettiercache"]
+      "cache": false
     },
     "build": {
       "dependsOn": ["^topo"],
       "outputs": ["dist/**"]
     },
     "lint": {
-      "dependsOn": ["^topo"]
+      "description": "Entry point for `turbo lint`; packages override this to delegate to their `lint:*` tasks"
     },
     "prettier": {
-      "inputs": ["**/*.{js,mjs,ts,tsx,md,mdx,json,yml,css}"],
+      "inputs": [
+        "**/*.{js,mjs,ts,tsx,md,mdx,json,yml,css}",
+        "!**/{node_modules,.next,.open-next,build,dist,storybook-static}/**"
+      ],
       "outputs": [".prettiercache"]
     },
     "prettier:fix": {
-      "dependsOn": ["^prettier"]
+      "dependsOn": ["^prettier"],
+      "cache": false
     },
     "test": {
       "dependsOn": ["^topo"]
