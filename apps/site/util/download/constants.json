@@ -37,7 +37,10 @@
       "platforms": [
         {
           "label": "x64",
-          "value": "x64"
+          "value": "x64",
+          "compatibility": {
+            "semver": ["< 27.0.0-0"]
+          }
         },
         {
           "label": "ARM64",

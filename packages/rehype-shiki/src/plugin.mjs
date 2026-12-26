@@ -47,7 +47,7 @@ function parseMeta(meta) {
  */
 function isCodeBlock(node) {
   return Boolean(
-    node?.tagName === 'pre' && node?.children[0].tagName === 'code'
+    node?.tagName === 'pre' && node?.children?.[0]?.tagName === 'code'
   );
 }
 
@@ -91,11 +91,9 @@ export default async function rehypeShikiji(options) {
           language = matches?.groups.language ?? 'text';
         }
 
-        // Stop grouping when a tab label repeats so sequential examples stay
-        // separate, matching MDXCodeTabs' label resolution (including mjs -> ESM)
-        const tabKey =
-          displayName.trim() ||
-          (language === 'mjs' ? 'ESM' : language.toUpperCase());
+        // Stop grouping when an explicit displayName or language repeats
+        // so sequential examples stay separate without duplicating UI label rules
+        const tabKey = displayName.trim() || language;
 
         if (seenTabs.has(tabKey)) {
           break;

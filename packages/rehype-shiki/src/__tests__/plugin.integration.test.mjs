@@ -84,21 +84,30 @@ describe('rehypeShikiji integration (real unist-util-visit)', () => {
     assert.strictEqual(highlighter.highlightToHast.mock.calls.length, 2);
   });
 
-  it('splits when an implicit mjs (ESM) tab collides with displayName="ESM"', async () => {
+  it('groups same-language blocks with distinct displayNames and preserves order', async () => {
     const highlighter = createMockHighlighter();
     const tree = {
       type: 'root',
       children: [
-        createPre('mjs'),
+        createPre('js', 'Server', 'const server = true;'),
         { type: 'text', value: '\n' },
-        createPre('js', 'ESM'),
+        createPre('js', 'Tests', 'const tests = true;'),
       ],
     };
 
     (await rehypeShikiji({ highlighter }))(tree);
 
-    assert.strictEqual(tree.children.length, 3);
-    assert.strictEqual(tree.children[0].tagName, 'pre');
-    assert.strictEqual(tree.children[2].tagName, 'pre');
+    assert.strictEqual(tree.children.length, 1);
+    assert.strictEqual(tree.children[0].tagName, 'CodeTabs');
+    assert.strictEqual(tree.children[0].properties.languages, 'js|js');
+    assert.strictEqual(
+      tree.children[0].properties.displayNames,
+      'Server|Tests'
+    );
+    assert.deepStrictEqual(
+      tree.children[0].children.map(pre => pre.children[0].value),
+      ['const server = true;', 'const tests = true;']
+    );
+    assert.strictEqual(highlighter.highlightToHast.mock.calls.length, 2);
   });
 });

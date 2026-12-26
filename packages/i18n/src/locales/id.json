@@ -12,7 +12,6 @@
       "footer": {
         "legal": "Hak cipta <foundationName>OpenJS Foundation</foundationName> dan kontributor Node.js. Hak cipta dilindungi. <foundationName>OpenJS Foundation</foundationName> telah mendaftarkan merek dagang dan menggunakan merek dagang. Untuk daftar hak dagang <foundationName>OpenJS Foundation</foundationName>, harap melihat <trademarkPolicy>Kebijakan Merek Dagang</trademarkPolicy> dan <trademarkList>Daftar Merek Dagang</trademarkList> kami. Merek dagang dan logo yang tidak tercantum dalam <trademarkList>daftar merek dagang OpenJS Foundation</trademarkList> merupakan merek dagang™ atau merek dagang terdaftar® dari pemiliknya masing-masing. Penggunaan hal tersebut tidak berarti adanya afiliasi dengan atau dukungan oleh mereka.",
         "links": {
-          "foundationName": "OpenJS Foundation",
           "aiCodingAssistantsPolicy": "Kebijakan Asisten Pemrograman AI",
           "termsOfUse": "Ketentuan Penggunaan",
           "privacyPolicy": "Kebijakan Privasi",
@@ -36,7 +35,6 @@
           "about": "Tentang",
           "download": "Unduh",
           "docs": "Dokumentasi",
-          "betaDocs": "Dokumentasi Beta",
           "learn": "Pelajari",
           "blog": "Artikel",
           "contribute": "Kontribusi"

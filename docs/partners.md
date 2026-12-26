@@ -17,14 +17,14 @@ To add or remove a partner:
      - `esp`: Partners offering support for EOL Node.js versions through the Ecosystem Sustainability Program (ESP).
    - `weight`: A number representing the partner's visibility weight. This is used in the randomization algorithm — higher values increase the partner's likelihood of being shown.
 
-2. Add the partner's logo to the `packages/ui-components/icons/PartnersLogos/` directory.
-   The filename must match the partner's `id`, in lowercase.
+2. Add a folder for the partner to the `packages/ui-components/src/Icons/PartnerLogos/` directory (e.g., `Microsoft/`).
+   It must contain `Logo.tsx`, `Favicon.tsx` and an `index.ts` that exports both as `Logo` and `Favicon`.
 
-3. Register the logo in `packages/ui-components/icons/PartnersLogos/index.ts`.
-   For example, if the partner’s `id` is `MICROSOFT`, the import must be written as:
+3. Register the folder in `packages/ui-components/src/Icons/PartnerLogos/index.ts`, and add it to the `export` list.
+   The import name must match the partner's `id`. For example, if the partner’s `id` is `MICROSOFT`:
 
    ```ts
-   import * as MICROSOFT from './microsoft';
+   import * as MICROSOFT from './Microsoft';
    ```
 
 ## Home Page

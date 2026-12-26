@@ -21,13 +21,11 @@ const Modal: FC<ModalProps> = ({
     <Dialog.Portal>
       <Dialog.Overlay className={styles.overlay}>
         <Dialog.Content className={styles.content}>
-          <Dialog.Trigger className={styles.close}>
+          <Dialog.Close className={styles.close}>
             <XMarkIcon />
-          </Dialog.Trigger>
+          </Dialog.Close>
 
           {children}
-
-          <Dialog.Close />
         </Dialog.Content>
       </Dialog.Overlay>
     </Dialog.Portal>

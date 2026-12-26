@@ -10,9 +10,6 @@ const locators = {
   mobileMenuToggleName:
     englishLocale.components.containers.navBar.controls.toggle,
   navLinksLocator: `[aria-label="${englishLocale.components.containers.navBar.controls.toggle}"] + div`,
-  // The Beta Docs link renders untranslated (English) across locales, so we
-  // match on its English label to skip it during translation checks.
-  betaDocsName: englishLocale.components.containers.navBar.links.betaDocs,
   // Global UI controls
   languageDropdownName: englishLocale.components.common.languageDropdown.label,
   themeToggleName: englishLocale.components.header.buttons.theme,
@@ -58,14 +55,8 @@ const verifyTranslation = async (page: Page, locale: Locale | string) => {
 
   // Verify each navigation link text matches an expected translation
   for (const link of links) {
-    const linkText = (await link.textContent())!.trim();
-    // Skip the Beta Docs link: it renders untranslated (English) across
-    // locales and has no translation entry in most locale files, so it
-    // won't appear in `expectedTexts` for non-English locales (e.g. es).
-    if (linkText === locators.betaDocsName) {
-      continue;
-    }
-    expect(expectedTexts).toContain(linkText);
+    const linkText = await link.textContent();
+    expect(expectedTexts).toContain(linkText!.trim());
   }
 };
 
@@ -169,6 +160,33 @@ test.describe('Node.js Website', () => {
 
       // Toggle menu closed and verify it's hidden
       await mobileToggle.click();
+      await expect(navLinks.first()).not.toBeVisible();
+    });
+
+    test('should toggle the menu with the keyboard on small screens', async ({
+      page,
+      browserName,
+    }) => {
+      // A narrow desktop window, e.g. a split-screen browser
+      await page.setViewportSize({ width: 768, height: 900 });
+
+      const menuToggle = page.getByRole('checkbox', {
+        name: locators.mobileMenuToggleName,
+      });
+      const navLinks = page.locator(locators.navLinksLocator);
+
+      // Tab from the logo onto the menu toggle (Safari only tabs to form
+      // controls with Option+Tab by default)
+      await page.getByRole('link', { name: 'Home' }).focus();
+      await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+      await expect(menuToggle).toBeFocused();
+
+      // Toggle menu open and verify it's visible
+      await page.keyboard.press('Space');
+      await expect(navLinks.first()).toBeVisible();
+
+      // Toggle menu closed and verify it's hidden
+      await page.keyboard.press('Space');
       await expect(navLinks.first()).not.toBeVisible();
     });
   });
