@@ -41,7 +41,7 @@ export default {
     // Allow the Global CSS Selector
     'selector-pseudo-class-no-unknown': [
       true,
-      { ignorePseudoClasses: ['global'] },
+      { ignorePseudoClasses: ['global', 'target-current'] },
     ],
     // Enforces the order of the CSS properties to be in alphabetical order
     'order/properties-alphabetical-order': true,

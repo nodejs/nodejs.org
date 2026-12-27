@@ -58,6 +58,13 @@
       }
     }
 
+    a:target-current {
+      @apply bg-brand-200
+        dark:bg-brand-900
+        rounded-xs
+        decoration-2;
+    }
+
     a.codeLink {
       @apply font-ibm-plex-mono;
     }
@@ -68,7 +75,8 @@
         list-none
         flex-col
         gap-1.5
-        p-0;
+        p-0
+        [scroll-target-group:auto];
     }
 
     svg {
