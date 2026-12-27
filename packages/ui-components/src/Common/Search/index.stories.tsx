@@ -59,6 +59,7 @@ export const Default: Story = {
   args: {
     client: searchClient,
     placeholder: 'Search the docs...',
+    openShortcutLabel: '⌘ K',
   },
   decorators: [
     Story => (
@@ -77,6 +78,7 @@ export const CustomLabels: Story = {
     closeShortcutLabel: 'close search',
     navigateShortcutLabel: 'move between results',
     selectShortcutLabel: 'open selected page',
+    openShortcutLabel: '⌘ K',
   },
   decorators: Default.decorators,
 };
