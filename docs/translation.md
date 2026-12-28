@@ -95,6 +95,22 @@ Translation Keys should not be translated during Unit Testing. If your Component
   - In this case, you should test your component by aria-text, or other `aria-*` attributes or even by class names or other artifacts.
 - Visual Regression Testing is recommended to test how different languages and text appear within a Component.
 
+## Terms We Do Not Translate
+
+"OpenJS Foundation" is a trademark, and must always appear in its full English form. Do not translate, abbreviate, hyphenate, or otherwise alter it, in any language.
+
+If a sentence needs it, a translated description can be added alongside the name, but never in place of it. For example, in French:
+
+- ❌ `la Fondation OpenJS`
+- ✅ `la fondation OpenJS Foundation`
+
+When adding source content that includes the name:
+
+- In a Component, use `OPENJS_FOUNDATION_NAME` from `apps/site/next.constants.mjs` instead of adding a translation key for it.
+- Within a longer translated message, wrap it in a [rich text tag](https://next-intl.dev/docs/usage/messages#rich-text) which renders that constant. This lets translators move the name within the sentence without changing it. See `foundationName` in `apps/site/components/FooterLegal.tsx`.
+
+See [this issue](https://github.com/nodejs/nodejs.org/issues/8072) for the background on this policy.
+
 ## Deploying Translations
 
 Translations are synced between Crowdin and the repository via GitHub Actions.

@@ -16,7 +16,7 @@ const PARTNERS = [
 ];
 
 mock.module('#site/next.json.mjs', {
-  namedExports: { partners: PARTNERS },
+  exports: { partners: PARTNERS },
 });
 
 const { default: generatePartners } =

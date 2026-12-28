@@ -10,7 +10,7 @@ describe('generateReleaseData', () => {
     t.mock.timers.enable({ now: new Date(now) });
 
     t.mock.module('@nodevu/core', {
-      defaultExport: nodevuMock,
+      exports: { default: nodevuMock },
     });
 
     const { default: generateReleaseData } =

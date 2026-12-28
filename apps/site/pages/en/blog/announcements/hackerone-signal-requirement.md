@@ -6,6 +6,8 @@ layout: blog-post
 author: The Node.js Project
 ---
 
+**UPDATE 2026-12-23**: The Signal requirement described in this post is no longer in effect. Reports are no longer closed automatically because of the Signal of their reporter, and every report is reviewed by the Node.js security team.
+
 **UPDATE 2026-02-19**: New researchers without signal can no longer submit reports through HackerOne. If you are a new researcher and would like to report a potential vulnerability, please reach out to the [Node.js security release stewards](https://github.com/nodejs/node?tab=readme-ov-file#security-release-stewards) through the [OpenJS Foundation Slack](https://slack-invite.openjsf.org/).
 
 ---

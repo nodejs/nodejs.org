@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it, mock } from 'node:test';
 
 mock.module('github-slugger', {
-  defaultExport: class {},
+  exports: { default: class {} },
 });
 
 const { getGitHubAvatarUrl, createGitHubSlugger, getGitHubBlobUrl } =

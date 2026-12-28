@@ -12,7 +12,6 @@
       "footer": {
         "legal": "Drepturi de autor ale <foundationName>Fundației OpenJS</foundationName> și contributorilor Node.js. Toate drepturile rezervate. <foundationName>Fundația OpenJS</foundationName> deține și folosește mărci comerciale înregistrate. Pentru o listă a mărcilor comerciale ale <foundationName>Fundației OpenJS</foundationName>, te rog să consulți <trademarkPolicy>Politica noastră privind mărcile comerciale</trademarkPolicy> și <trademarkList>Lista mărcilor comerciale</trademarkList>. Mărcile comerciale și siglele care nu sunt indicate în <trademarkList>lista de mărci comerciale ale Fundației OpenJS</trademarkList> sunt mărci comerciale™ sau mărci comerciale înregistrate® ale deținătorilor respectivi. Utilizarea acestora nu implică nicio afiliere cu sau aprobare din partea acestora.",
         "links": {
-          "foundationName": "Fundația OpenJS",
           "aiCodingAssistantsPolicy": "Politica privind asistenții de programare bazați pe IA",
           "termsOfUse": "Termeni de utilizare",
           "privacyPolicy": "Politica de confidențialitate",

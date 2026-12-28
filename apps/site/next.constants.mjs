@@ -167,6 +167,18 @@ export const VULNERABILITIES_URL =
   'https://raw.githubusercontent.com/nodejs/security-wg/main/vuln/core/index.json';
 
 /**
+ * The OpenJS Foundation name is a trademark and must never be translated
+ *
+ * @see https://github.com/nodejs/nodejs.org/issues/8072
+ */
+export const OPENJS_FOUNDATION_NAME = 'OpenJS Foundation';
+
+/**
+ * The location of the OpenJS Foundation website
+ */
+export const OPENJS_FOUNDATION_URL = 'https://openjsf.org/';
+
+/**
  * The location of the OpenCollective data
  */
 export const OPENCOLLECTIVE_MEMBERS_URL =
