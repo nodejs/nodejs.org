@@ -6,7 +6,7 @@ import { describe, it, mock } from 'node:test';
 let files = [];
 
 mock.module('node:fs', {
-  namedExports: {
+  exports: {
     createReadStream: filename => {
       const readable = new Readable();
       const file = files.find(f => filename.endsWith(normalize(f.path)));
@@ -21,7 +21,7 @@ mock.module('node:fs', {
 });
 
 mock.module('../../../next.helpers.mjs', {
-  namedExports: {
+  exports: {
     getMarkdownFiles: () => {
       return Promise.resolve(files.map(file => file.path));
     },

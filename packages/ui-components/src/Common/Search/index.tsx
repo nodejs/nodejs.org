@@ -19,17 +19,18 @@ type SearchBoxProps = {
   noResultsTitle?: string;
   placeholder?: string;
   selectShortcutLabel?: string;
+  openShortcutLabel?: string;
 };
 
 const SearchBox: React.FC<SearchBoxProps> = ({
-  client,
   placeholder = 'Start typing...',
   noResultsTitle = 'No results found for',
   closeShortcutLabel = 'to close',
   navigateShortcutLabel = 'to navigate',
   selectShortcutLabel = 'to select',
+  ...props
 }) => (
-  <SearchModal client={client} placeholder={placeholder}>
+  <SearchModal placeholder={placeholder} {...props}>
     <div className={styles.searchResultsContainer}>
       <SearchResults
         noResultsTitle={noResultsTitle}

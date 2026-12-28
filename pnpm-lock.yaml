@@ -571,10 +571,6 @@ importers:
       unist-util-visit:
         specifier: 'catalog:'
         version: 5.2.0
-    devDependencies:
-      cross-env:
-        specifier: 'catalog:'
-        version: 10.1.0
 
   packages/remark-lint:
     dependencies:
@@ -684,9 +680,6 @@ importers:
         specifier: ^2.8.4
         version: 2.9.1
     devDependencies:
-      cross-env:
-        specifier: 'catalog:'
-        version: 10.1.0
       dedent:
         specifier: 'catalog:'
         version: 1.7.2
@@ -775,9 +768,6 @@ importers:
       concurrently:
         specifier: 10.0.7
         version: 10.0.7
-      cross-env:
-        specifier: 'catalog:'
-        version: 10.1.0
       css-loader:
         specifier: 7.1.5
         version: 7.1.5(webpack@5.109.2(@swc/core@1.16.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(uglify-js@3.19.3))

@@ -5,6 +5,7 @@ import { create, insertMultiple, search } from '@orama/orama';
 import { useTranslations } from 'next-intl';
 import { useMemo, useRef } from 'react';
 
+import useDetectOS from '#site/hooks/useDetectOS';
 import { ORAMA_DB_URLS } from '#site/next.constants.mjs';
 
 import type { OramaCloud } from '@orama/core';
@@ -76,6 +77,9 @@ export const useOrama = () => {
 const Search: FC = () => {
   const t = useTranslations();
   const client = useOrama();
+  const { os } = useDetectOS();
+  const openShortcutLabel =
+    os === 'LOADING' ? undefined : os === 'MAC' ? '⌘ K' : 'Ctrl K';
 
   return (
     <SearchBox
@@ -85,6 +89,7 @@ const Search: FC = () => {
       noResultsTitle={t('components.search.noResultsFoundFor')}
       placeholder={t('components.search.searchPlaceholder')}
       selectShortcutLabel={t('components.search.keyboardShortcuts.select')}
+      openShortcutLabel={openShortcutLabel}
     />
   );
 };
