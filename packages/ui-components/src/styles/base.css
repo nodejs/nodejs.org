@@ -31,16 +31,17 @@ body {
       -translate-x-1/2
       rounded-md
       border
+      border-solid
       border-neutral-200
       bg-white
       px-2.5
       py-1.5
       text-sm
       font-medium
+      whitespace-normal
       text-neutral-900
       opacity-0
-      shadow-lg
-      transition-opacity
+      [box-shadow:var(--shadow-lg)]
       content-[attr(data-tooltip)];
   }
 
@@ -55,12 +56,10 @@ body {
       -translate-x-1/2
       rotate-45
       border
-      border-r-0
-      border-b-0
+      border-solid
       border-neutral-200
       bg-white
       opacity-0
-      transition-opacity
       content-[''];
   }
 
@@ -69,6 +68,32 @@ body {
   &:focus-visible::after,
   &:focus-visible::before {
     @apply opacity-100;
+  }
+}
+
+@supports (anchor-scope: --tooltip) {
+  [data-tooltip]:is(:hover, :focus-visible) {
+    @apply [anchor-name:--tooltip]
+      [anchor-scope:--tooltip];
+
+    &::after,
+    &::before {
+      @apply fixed
+        inset-x-0
+        top-[anchor(bottom)]
+        translate-none
+        [justify-self:anchor-center]
+        [position-anchor:--tooltip]
+        [position-try-fallbacks:flip-block];
+    }
+
+    &::after {
+      @apply m-2;
+    }
+
+    &::before {
+      @apply mb-9.5;
+    }
   }
 }
 

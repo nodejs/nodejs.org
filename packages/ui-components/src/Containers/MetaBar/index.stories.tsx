@@ -1,5 +1,6 @@
 import { CodeBracketIcon } from '@heroicons/react/24/outline';
 
+import Badge from '#ui/Common/Badge';
 import MetaBar from '#ui/Containers/MetaBar';
 import GitHubIcon from '#ui/Icons/Social/GitHub';
 
@@ -76,6 +77,44 @@ export const Default: Story = {
       ],
     },
   },
+};
+
+const SECTIONS = Array.from({ length: 40 }, (_, i) => `section-${i + 1}`);
+
+export const LongTableOfContents: Story = {
+  args: {
+    items: {},
+    heading: 'Table of Contents',
+    headings: {
+      items: SECTIONS.map(id => ({
+        value: (
+          <>
+            fs.{id}(path, callback){' '}
+            <Badge size="small" data-tooltip="Deprecated" tabIndex={0}>
+              D
+            </Badge>
+          </>
+        ),
+        depth: 2,
+        data: { id },
+      })),
+    },
+  },
+  render: args => (
+    <div className="flex">
+      <main>
+        {SECTIONS.map(id => (
+          <h2 key={id} id={id} className="h-80">
+            {id}
+          </h2>
+        ))}
+      </main>
+
+      <div className="w-56">
+        <MetaBar {...args} />
+      </div>
+    </div>
+  ),
 };
 
 export default { component: MetaBar } as Meta;
