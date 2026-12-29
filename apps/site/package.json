@@ -24,7 +24,7 @@
     "serve": "node --run dev",
     "start": "next start",
     "test": "node --run test:unit",
-    "test:unit": "node --disable-warning=ExperimentalWarning --experimental-test-coverage --test-coverage-exclude=\"**/{packages,tests,__tests__}/**\" --experimental-test-module-mocks --no-experimental-webstorage --enable-source-maps --import=global-jsdom/register --import=tsx --import=./tests/setup.jsx --test \"**/*.test.{js,jsx,ts,tsx,mjs}\"",
+    "test:unit": "cross-env TSX_TSCONFIG_PATH=./tsconfig.test.json node --disable-warning=ExperimentalWarning --experimental-test-coverage --test-coverage-exclude=\"**/{packages,tests,__tests__}/**\" --experimental-test-module-mocks --no-experimental-webstorage --enable-source-maps --import=global-jsdom/register --import=tsx --import=./tests/setup.jsx --test \"**/*.test.{js,jsx,ts,tsx,mjs}\"",
     "test:unit:watch": "node --run test:unit -- --watch"
   },
   "dependencies": {

@@ -48,7 +48,7 @@
     "storybook": "storybook dev -p 6006 --quiet",
     "storybook:build": "storybook build --quiet --webpack-stats-json",
     "test": "node --run test:unit",
-    "test:unit": "node --conditions=source --experimental-test-coverage --test-coverage-exclude=\"**/{tests,__tests__}/**\" --enable-source-maps --import=global-jsdom/register --import=tsx --import=../../tests/setup.mjs --test \"**/*.test.{js,jsx,ts,tsx,mjs}\"",
+    "test:unit": "cross-env TSX_TSCONFIG_PATH=./tsconfig.test.json node --conditions=source --experimental-test-coverage --test-coverage-exclude=\"**/{tests,__tests__}/**\" --enable-source-maps --import=global-jsdom/register --import=tsx --import=../../tests/setup.mjs --test \"**/*.test.{js,jsx,ts,tsx,mjs}\"",
     "test:unit:watch": "node --run test:unit -- --watch"
   },
   "dependencies": {
@@ -79,6 +79,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "concurrently": "10.0.7",
+    "cross-env": "catalog:",
     "css-loader": "7.1.5",
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
