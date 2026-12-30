@@ -40,6 +40,7 @@
         "snippets/**/*.bash",
         "public/**/*.json",
         "!public/blog-data.json",
+        "!public/search-data.json",
         "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": [".next/**", "!.next/cache/**"],
@@ -80,7 +81,11 @@
       ]
     },
     "deploy": {
-      "dependsOn": ["build:blog-data", "@node-core/ui-components#build"],
+      "dependsOn": [
+        "build:blog-data",
+        "build:search-data",
+        "@node-core/ui-components#build"
+      ],
       "inputs": [
         "{app,components,hooks,layouts,pages,providers,reducers,types,util}/**/*.{js,jsx,ts,tsx}",
         "{app,components,layouts,pages,styles}/**/*.css",
@@ -89,6 +94,7 @@
         "snippets/**/*.bash",
         "public/**",
         "!public/blog-data.json",
+        "!public/search-data.json",
         "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": ["build/**"],
@@ -165,6 +171,7 @@
         "{app,pages}/**/*.{mdx,md}",
         "public/**/*.json",
         "!public/blog-data.json",
+        "!public/search-data.json",
         "*.{md,mdx,json,ts,tsx,js,mjs,yml}"
       ],
       "outputs": ["coverage/**", "junit.xml"]

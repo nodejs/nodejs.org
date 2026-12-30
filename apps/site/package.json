@@ -6,7 +6,6 @@
     "build:blog-data": "node ./scripts/blog-data/index.mjs",
     "build:blog-data:watch": "node --watch --watch-path=pages/en/blog ./scripts/blog-data/index.mjs",
     "build:search-data": "node ./scripts/search-data/index.mjs",
-    "predeploy": "node --run build:blog-data && node --run build:search-data",
     "deploy": "cross-env NEXT_PUBLIC_STATIC_EXPORT=true node --run build",
     "predev": "node --run build:blog-data && node --run build:search-data",
     "dev": "next dev",
