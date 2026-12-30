@@ -86,6 +86,7 @@ export const LongTableOfContents: Story = {
     items: {},
     heading: 'Table of Contents',
     headings: {
+      // @ts-expect-error Type '{ value: React.JSX.Element; depth: number; data: { id: string; }; }' is not assignable to type 'Heading'.
       items: SECTIONS.map(id => ({
         value: (
           <>
