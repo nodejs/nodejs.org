@@ -15,4 +15,7 @@ export type Vulnerability = {
   url?: string;
 } & Omit<RawVulnerability, 'ref'>;
 
-export type GroupedVulnerabilities = Record<string, Array<Vulnerability>>;
+// Major versions without any known vulnerability data have no entry
+export type GroupedVulnerabilities = Partial<
+  Record<string, Array<Vulnerability>>
+>;
