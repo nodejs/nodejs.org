@@ -117,7 +117,7 @@ node --run build
 
 ## Documentation Structure
 
-Our documentation is organized in the [`docs/`](./docs/) directory, so check out it's **[README](./docs/README.md)** for navigation.
+Our documentation is organized in the [`docs/`](./docs/) directory, so check out its **[README](./docs/README.md)** for navigation.
 
 ## Getting Help
 
