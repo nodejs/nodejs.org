@@ -39,7 +39,7 @@ const EOLReleaseTableBody: FC<EOLReleaseTableBodyProps> = ({
 
             <td>
               <VulnerabilityChips
-                vulnerabilities={vulnerabilities[release.major]}
+                vulnerabilities={vulnerabilities[release.major] ?? []}
               />
             </td>
 
@@ -55,7 +55,7 @@ const EOLReleaseTableBody: FC<EOLReleaseTableBodyProps> = ({
 
           <EOLModal
             release={release}
-            vulnerabilities={vulnerabilities[release.major]}
+            vulnerabilities={vulnerabilities[release.major] ?? []}
             open={currentModal === release.version}
             onOpenChange={open => open || setCurrentModal(undefined)}
           />
