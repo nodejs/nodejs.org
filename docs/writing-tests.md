@@ -4,6 +4,7 @@ This guide covers testing practices for the Node.js website, including unit test
 
 ## Table of Contents
 
+- [Table of Contents](#table-of-contents)
 - [Testing Philosophy](#testing-philosophy)
 - [Unit Testing](#unit-testing)
 - [End-to-End Testing](#end-to-end-testing)
@@ -97,7 +98,7 @@ test.describe('Website Navigation', () => {
 
 ```tsx
 // components/MyComponent/index.stories.tsx
-import type { Meta as MetaObj, StoryObj } from '@storybook/react';
+import type { Meta as MetaObj, StoryObj } from '@storybook/react-webpack5';
 import MyComponent from '@node-core/ui-components/Common/MyComponent';
 
 type Story = StoryObj<typeof MyComponent>;

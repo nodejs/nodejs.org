@@ -28,6 +28,7 @@ dist
 # Storybook
 storybook-static
 build-storybook.log
+debug-storybook.log
 .nyc_output
 
 # Vercel Files
@@ -41,7 +42,7 @@ cache
 .prettiercache
 
 # TypeScript
-tsconfig.tsbuildinfo
+*.tsbuildinfo
 dist/
 
 # Cloudflare Build Output

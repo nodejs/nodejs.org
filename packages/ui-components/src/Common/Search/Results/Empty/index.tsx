@@ -1,4 +1,4 @@
-import { SearchResults, Suggestions } from '@orama/ui/components';
+import { SearchResults, type Suggestions } from '@orama/ui/components';
 
 import type { ComponentProps, FC, PropsWithChildren } from 'react';
 

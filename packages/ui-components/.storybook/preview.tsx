@@ -2,7 +2,7 @@ import { withThemeByDataAttribute } from '@storybook/addon-themes';
 
 import type { Preview, ReactRenderer } from '@storybook/react-webpack5';
 
-import { STORYBOOK_MODES, STORYBOOK_SIZES } from './constants';
+import { STORYBOOK_MODES, STORYBOOK_SIZES } from './constants.ts';
 
 import '#ui/styles/index.css';
 

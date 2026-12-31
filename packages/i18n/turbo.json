@@ -2,8 +2,19 @@
   "$schema": "https://turbo.build/schema.json",
   "extends": ["//"],
   "tasks": {
+    "lint": {
+      "dependsOn": ["lint:js"],
+      "inputs": ["package.json", "turbo.json"],
+      "description": "Invoked by root `lint`; run locally: `pnpm -F @node-core/website-i18n turbo lint`"
+    },
     "lint:js": {
-      "inputs": ["src/**/*.{js,mjs,ts}"]
+      "inputs": [
+        "**/*.{js,mjs,ts}",
+        "$TURBO_ROOT$/eslint.config.js",
+        "package.json",
+        "tsconfig*.json",
+        "!**/node_modules/**"
+      ]
     },
     "lint:fix": {
       "cache": false

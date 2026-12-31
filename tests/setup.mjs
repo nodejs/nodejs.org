@@ -1,5 +1,6 @@
 import { register } from 'node:module';
 import { afterEach } from 'node:test';
+
 import { cleanup } from '@testing-library/react';
 
 register('./loader.mjs', import.meta.url);

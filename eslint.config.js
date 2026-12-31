@@ -1,9 +1,10 @@
 import js from '@eslint/js';
+import { defineConfig } from 'eslint/config';
 import * as importX from 'eslint-plugin-import-x';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-export default tseslint.config(
+export default defineConfig([
   js.configs.recommended,
   tseslint.configs.recommended,
   tseslint.configs.stylistic,
@@ -26,17 +27,20 @@ export default tseslint.config(
       'dist',
     ],
   },
-
   {
     languageOptions: {
-      globals: {
-        ...globals.browser,
-        ...globals.nodeBuiltin,
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
       },
     },
+  },
 
+  {
+    name: '@node-core',
+    files: ['**/*.{ts,tsx,js,jsx,mjs}'],
     rules: {
       '@typescript-eslint/array-type': ['error', { default: 'generic' }],
+      '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/no-empty-function': 'off',
 
@@ -56,6 +60,12 @@ export default tseslint.config(
             'index',
           ],
           pathGroups: [
+            {
+              // Subpath imports
+              pattern: '#*/**',
+              group: 'internal',
+              position: 'before',
+            },
             {
               pattern: '{.,..}/**/*.css',
               group: 'sibling',
@@ -100,5 +110,44 @@ export default tseslint.config(
       'object-shorthand': 'error',
       curly: ['error', 'all'],
     },
-  }
-);
+  },
+  {
+    name: '@node-core/browser-env',
+    files: ['**/*.{ts,tsx,js,jsx,mjs}'],
+    languageOptions: {
+      globals: { ...globals.browser },
+    },
+  },
+  {
+    name: '@node-core/browser-and-node-env',
+    files: [
+      '**/__tests__/**/*.{js,jsx,ts,tsx,mjs}',
+      '**/*.config.{js,mjs,ts}',
+      '**/*.mjs',
+      'scripts/**',
+    ],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.nodeBuiltin },
+    },
+  },
+
+  // TODO(@alexicum): uncomment to switch to Type Aware rules config:
+  // {
+  //   files: ['**/*.ts', '**/*.tsx'],
+  //   extends: [
+  //     tseslint.configs.recommendedTypeChecked,
+  //     tseslint.configs.stylisticTypeChecked,
+  //   ],
+  //   languageOptions: {
+  //     parserOptions: {
+  //       projectService: true,
+  //       tsconfigRootDir: import.meta.dirname,
+  //     },
+  //   },
+  // },
+  // {
+  //   name: '@node-core/disable-type-aware-rules-for-js',
+  //   files: ['**/*.{js,jsx,mjs,cjs}'],
+  //   extends: [tseslint.configs.disableTypeChecked],
+  // },
+]);
