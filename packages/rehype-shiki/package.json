@@ -28,7 +28,7 @@
     "lint:js:fix": "node --run lint:js -- --fix",
     "lint:types": "tsc --noEmit",
     "test": "node --run test:unit",
-    "test:unit": "node --disable-warning=ExperimentalWarning --experimental-test-coverage --experimental-test-module-mocks --test \"**/*.test.mjs\""
+    "test:unit": "node --disable-warning=ExperimentalWarning --experimental-test-coverage --test-coverage-exclude=\"**/{tests,__tests__}/**\" --experimental-test-module-mocks --test \"**/*.test.mjs\""
   },
   "dependencies": {
     "@shikijs/core": "^4.6.0",
