@@ -47,7 +47,10 @@ const CodeTabsWithHash: FC<CodeTabsWithHashProps> = ({
       return {
         key: `${language}-${index}`,
         label,
-        id: `${groupId}-${language}-${index}`.replace(/[^a-zA-Z0-9-_]/g, '-'),
+        id: `${groupId}-${language}-${index + 1}`.replace(
+          /[^a-zA-Z0-9-_]/g,
+          '-'
+        ),
       };
     });
 
