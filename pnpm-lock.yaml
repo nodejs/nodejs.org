@@ -745,8 +745,8 @@ importers:
         specifier: ~3.0.4
         version: 3.0.4(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.3)(react@19.3.1))(webpack@5.109.2(@swc/core@1.16.1(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3))
       '@storybook/addon-themes':
-        specifier: ~10.6.9
-        version: 10.6.9(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.3)(react@19.3.1))
+        specifier: ~11.1.0
+        version: 11.1.0(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.3)(react@19.3.1))
       '@storybook/addon-webpack5-compiler-swc':
         specifier: ~4.0.7
         version: 4.0.7(@swc/helpers@0.5.24)(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.3)(react@19.3.1))(webpack@5.109.2(@swc/core@1.16.1(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3))
@@ -3813,10 +3813,10 @@ packages:
       storybook: ^0.0.0-0 || ^10.0.0 || ^10.0.0-0 || ^10.1.0-0 || ^10.2.0-0 || ^10.3.0-0 || ^10.4.0-0 || ^10.5.0-0 || ^10.6.0-0 || ^11.0.0-0 || ^11.1.0-0
       webpack: ^5.0.0
 
-  '@storybook/addon-themes@10.6.9':
-    resolution: {integrity: sha512-U0WbLiPFHtPtVxS1vopaDRV8cy3vd/zIeyb46Wgxd8620xV+E8mnIxHkWP4rkl4dCs0qKibV8VaWcfII2dQsmw==}
+  '@storybook/addon-themes@11.1.0':
+    resolution: {integrity: sha512-tccNq5JVYHDyfuTt7f7Rt9622nQAd40hGbLIpg32LXPPeasozy49V8JpcXNydigJ23Akjwa+U97HHY3M6kTOWA==}
     peerDependencies:
-      storybook: ^10.6.9
+      storybook: ^11.1.0
 
   '@storybook/addon-webpack5-compiler-swc@4.0.7':
     resolution: {integrity: sha512-Fm3O00NhV0ESAqNVcJ0Nb4IEeqE9ve5dqdjGR18aDfLX6gjFOBdzsvVPGw/dJx5vcuXd3izZspFVZf3G+UkBbg==}
@@ -11703,10 +11703,9 @@ snapshots:
       storybook: 10.6.9(@types/react@19.3.0)(prettier@3.10.3)(react@19.3.1)
       webpack: 5.109.2(@swc/core@1.16.1(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3)
 
-  '@storybook/addon-themes@10.6.9(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.3)(react@19.3.1))':
+  '@storybook/addon-themes@11.1.0(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.3)(react@19.3.1))':
     dependencies:
       storybook: 10.6.9(@types/react@19.3.0)(prettier@3.10.3)(react@19.3.1)
-      ts-dedent: 2.3.0
 
   '@storybook/addon-webpack5-compiler-swc@4.0.7(@swc/helpers@0.5.24)(storybook@10.6.9(@types/react@19.3.0)(prettier@3.10.3)(react@19.3.1))(webpack@5.109.2(@swc/core@1.16.1(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3))':
     dependencies:
