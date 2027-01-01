@@ -84,7 +84,7 @@
     "postcss-calc": "catalog:",
     "postcss-cli": "^12.0.0",
     "postcss-loader": "8.2.2",
-    "storybook": "~10.6.9",
+    "storybook": "~11.1.0",
     "style-loader": "4.0.0",
     "stylelint": "catalog:",
     "stylelint-config-standard": "catalog:",
