@@ -48,9 +48,16 @@ const getPage: FC<PageParams> = async props => {
   // Gets the current full pathname for a given path
   const [locale, pathname] = await basePage.getLocaleAndPath(version);
 
-  if (version === 'current') {
-    const releaseData = await provideReleaseData();
+  const releaseData = await provideReleaseData();
 
+  // Redirects a major version (e.g. v22) to its latest release
+  const majorRelease = releaseData.find(({ major }) => version === `v${major}`);
+
+  if (majorRelease) {
+    redirect(`/${locale}/download/archive/${majorRelease.versionWithPrefix}`);
+  }
+
+  if (version === 'current') {
     // There's no Current release while the next major is in its Alpha phase
     const release =
       releaseData.find(release => release.status === 'Current') ??
@@ -62,7 +69,7 @@ const getPage: FC<PageParams> = async props => {
   const versions = await provideReleaseVersions();
 
   // Verifies if the current route is a dynamic route
-  const isDynamicRoute = versions.some(r => r.includes(pathname));
+  const isDynamicRoute = versions.includes(pathname);
 
   // Gets the Markdown content and context for Download Archive pages
   const [content, context] = await basePage.getMarkdownContext({
