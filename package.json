@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "husky": "9.1.7",
-    "lint-staged": "17.6.3",
+    "lint-staged": "17.7.1",
     "turbo": "2.11.17"
   },
   "devDependencies": {

@@ -31,13 +31,13 @@
     "test:unit": "node --disable-warning=ExperimentalWarning --experimental-test-coverage --experimental-test-module-mocks --test \"**/*.test.mjs\""
   },
   "dependencies": {
-    "@shikijs/core": "^4.6.0",
-    "@shikijs/engine-javascript": "^4.6.0",
-    "@shikijs/engine-oniguruma": "^4.6.0",
-    "@shikijs/twoslash": "^4.6.0",
+    "@shikijs/core": "^4.8.2",
+    "@shikijs/engine-javascript": "^4.8.2",
+    "@shikijs/engine-oniguruma": "^4.8.2",
+    "@shikijs/twoslash": "^4.8.2",
     "classnames": "catalog:",
     "hast-util-to-string": "^3.0.1",
-    "shiki": "~4.6.0",
+    "shiki": "~4.8.2",
     "typescript": "catalog:",
     "unist-util-visit": "catalog:"
   },
