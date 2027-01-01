@@ -110,10 +110,8 @@ const getDynamicRouter = async () => {
       // We verify if our Markdown cache already has a cache entry for a localized
       // version of this file, because if not, it means that either
       // we did not cache this file yet or there is no localized version of this file
-      if (cachedMarkdownFiles.has(`${locale}${normalizedPathname}`)) {
-        const fileContent = cachedMarkdownFiles.get(
-          `${locale}${normalizedPathname}`
-        );
+      if (cachedMarkdownFiles.has(filepath)) {
+        const fileContent = cachedMarkdownFiles.get(filepath);
 
         return { source: fileContent, filename };
       }
@@ -128,10 +126,7 @@ const getDynamicRouter = async () => {
       // exists within our file system and if it does we set it on the cache
       // and return the current fetched result;
       if (fileLanguageContent && typeof fileLanguageContent === 'string') {
-        cachedMarkdownFiles.set(
-          `${locale}${normalizedPathname}`,
-          fileLanguageContent
-        );
+        cachedMarkdownFiles.set(filepath, fileLanguageContent);
 
         return { source: fileLanguageContent, filename };
       }
@@ -151,7 +146,7 @@ const getDynamicRouter = async () => {
 
       // We set the source file on the localized cache to prevent future checks
       // of the same locale for this file and improve read performance
-      cachedMarkdownFiles.set(`${locale}${normalizedPathname}`, fileContent);
+      cachedMarkdownFiles.set(filepath, fileContent);
 
       return { source: fileContent, filename };
     }
