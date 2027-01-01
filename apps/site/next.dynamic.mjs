@@ -34,6 +34,11 @@ const mapPathToRoute = (locale = defaultLocale.code, path = '') => ({
   path: path.split(sep),
 });
 
+// Normalizes a pathname so that it can be matched against the known routes
+// `normalize` returns `.` for an empty pathname, which is the root page. Any other
+// dot is part of the page name (i.e. `blog/release/v22.0.0`) and must be kept
+const normalizePathname = pathname => normalize(pathname).replace(/^\.$/, '');
+
 // Provides an in-memory Map that lasts the whole build process
 // and disabled when on development mode (stubbed)
 const createCachedMarkdownCache = () => {
@@ -73,7 +78,7 @@ const getDynamicRouter = async () => {
       pathname = pathname.substring(0, pathname.length - 1);
     }
 
-    pathname = normalize(pathname).replace('.', '');
+    pathname = normalizePathname(pathname);
 
     // We map the pathname to the filename to be able to quickly
     // resolve the filename for a given pathname
@@ -99,7 +104,7 @@ const getDynamicRouter = async () => {
    * @returns {Promise<{ source: string; filename: string }>}
    */
   const _getMarkdownFile = async (locale = '', pathname = '') => {
-    const normalizedPathname = normalize(pathname).replace('.', '');
+    const normalizedPathname = normalizePathname(pathname);
 
     // This verifies if the given pathname actually exists on our Map
     // meaning that the route exists on the website and can be rendered
