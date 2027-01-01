@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "husky": "9.1.7",
-    "lint-staged": "17.6.3",
+    "lint-staged": "17.7.1",
     "turbo": "2.11.17"
   },
   "devDependencies": {
@@ -49,11 +49,11 @@
     "@reporters/github": "^2.1.4",
     "@testing-library/react": "~16.3.3",
     "cross-env": "catalog:",
-    "eslint": "~10.16.0",
+    "eslint": "~10.17.0",
     "eslint-import-resolver-typescript": "~4.4.5",
     "eslint-plugin-import-x": "~4.18.1",
     "globals": "^17.14.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:"
