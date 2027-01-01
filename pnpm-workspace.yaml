@@ -21,17 +21,17 @@ overrides:
 catalogMode: strict
 
 catalog:
-  '@eslint-react/eslint-plugin': ~5.30.6
+  '@eslint-react/eslint-plugin': ~5.30.10
   '@heroicons/react': ^2.2.0
   '@orama/core': ^1.2.19
   '@orama/orama': ^3.1.18
-  '@playwright/test': ^1.65.1
-  '@radix-ui/react-tabs': ^1.2.1
-  '@radix-ui/react-tooltip': ^1.4.1
+  '@playwright/test': ^1.66.1
+  '@radix-ui/react-tabs': ^1.2.6
+  '@radix-ui/react-tooltip': ^1.5.1
   '@tailwindcss/postcss': ~4.3.5
-  '@testing-library/user-event': ~14.6.13
+  '@testing-library/user-event': ~14.6.15
   '@types/node': ^26.6.12
-  '@types/react': ^19.3.0
+  '@types/react': ^19.3.4
   classnames: ~2.5.1
   cross-env: ^10.1.0
   dedent: ^1.7.2
@@ -39,7 +39,7 @@ catalog:
   mdast-util-to-string: ^4.0.0
   # Running on the preview to incorporate https://github.com/vercel/next.js/pull/93308
   next: 16.5.3
-  postcss-calc: ~11.3.0
+  postcss-calc: ~11.3.1
   react: ^19.3.1
   remark-gfm: ^4.0.1
   semver: ^7.8.6
