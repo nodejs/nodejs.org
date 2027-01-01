@@ -8,3 +8,4 @@ afterEach(cleanup);
 
 global.Event = window.Event;
 global.CustomEvent = window.CustomEvent;
+global.EventTarget = window.EventTarget;
