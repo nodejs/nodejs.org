@@ -81,7 +81,7 @@
     "eslint-plugin-mdx": "~3.10.1",
     "global-jsdom": "catalog:",
     "handlebars": "4.7.10",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "mdast-util-from-markdown": "^2.0.3",
     "nock": "^15.0.6",
     "remark-frontmatter": "^5.0.0",
