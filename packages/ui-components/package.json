@@ -66,7 +66,7 @@
     "@eslint-react/eslint-plugin": "catalog:",
     "@orama/core": "catalog:",
     "@orama/orama": "catalog:",
-    "@storybook/addon-a11y": "~10.6.9",
+    "@storybook/addon-a11y": "~11.1.0",
     "@storybook/addon-styling-webpack": "~3.0.4",
     "@storybook/addon-themes": "~10.6.9",
     "@storybook/addon-webpack5-compiler-swc": "~4.0.7",
