@@ -1,5 +1,15 @@
 # @node-core/website-i18n
 
+## 2.0.4
+
+### Patch Changes
+
+- [#9431](https://github.com/nodejs/nodejs.org/pull/9431) [`67b7c73`](https://github.com/nodejs/nodejs.org/commit/67b7c73c10d0f44362c9b3c575c8989de2cbc0c3) Thanks [@nodejs-crowdin](https://github.com/nodejs-crowdin)! - Update translations from Crowdin.
+
+- [#9423](https://github.com/nodejs/nodejs.org/pull/9423) [`89903a1`](https://github.com/nodejs/nodejs.org/commit/89903a125857f874b94374a932509efc99044f6a) Thanks [@bmuenzenmeyer](https://github.com/bmuenzenmeyer)! - Remove the `foundationName` footer link key, as "OpenJS Foundation" must not be translated.
+
+- [#9411](https://github.com/nodejs/nodejs.org/pull/9411) [`0a4bf26`](https://github.com/nodejs/nodejs.org/commit/0a4bf266f88b4292c16057b19dbc95ffd8e2f80c) Thanks [@bmuenzenmeyer](https://github.com/bmuenzenmeyer)! - Selective rollback of beta docs in nav
+
 ## 2.0.3
 
 ### Patch Changes
