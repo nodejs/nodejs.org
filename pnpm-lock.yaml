@@ -364,8 +364,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/i18n
       '@nodevu/core':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: 3.1.0
+        version: 3.1.0
       '@orama/orama':
         specifier: 'catalog:'
         version: 3.1.18
@@ -2306,11 +2306,21 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@nodevu/core@1.1.0':
-    resolution: {integrity: sha512-wb0p/vJNgIojZt738Qd3JRaCnAwShOKBIkIkmTbpNFJbjWj7iWVl7u4JZfVOBrSpJRiRaVFg49+3xQtBAHtGwA==}
+  '@nodevu/core@3.1.0':
+    resolution: {integrity: sha512-xMsKQ6TMH4QLx1cdDZ5H/xdoqPBSRrUbLp/CWqvOM5rLLyP2QKcStvl+9NkjLOFE+nAcYRgxbAgcARamJWDstA==}
+    engines: {node: '>=24'}
 
-  '@nodevu/parsefiles@0.0.3':
-    resolution: {integrity: sha512-IjwkVqA2SlH8XweoAw7EJkeyPGk7gW9imlvhpywrKiPCLP1H0meG/blNAF5X38pirsmvhxPe/BCyywT7Exwuow==}
+  '@nodevu/fetchindex@3.1.0':
+    resolution: {integrity: sha512-AEkab2KheI/IXp2GCpBnSAl+vGl8E52b805WO7iKJ5apncu+tAoJrCpSB7IajwR69swHA5BxCsgrbKXUd0nAhA==}
+    engines: {node: '>=24'}
+
+  '@nodevu/opt@3.1.0':
+    resolution: {integrity: sha512-GAaodgp5RJZ9tRz/ZmONCm8DOnhOxNBpzKO8mCFQMNrVg3ez3vQYwH3mySO0f2OC50sGiTrbkefKfxFiaQHgbQ==}
+    engines: {node: '>=24'}
+
+  '@nodevu/parsefiles@3.1.0':
+    resolution: {integrity: sha512-n2KyOG8EZ6NSo8tps3LrGgUdBlsVcyyLTjo8FE0Bni318Ig6SuId9lrTi+LjXUP25DTuMHJwLoV5Lwe+MbtoBg==}
+    engines: {node: '>=24'}
 
   '@npmcli/config@8.3.4':
     resolution: {integrity: sha512-01rtHedemDNhUXdicU7s+QYz/3JyV5Naj84cvdXGH4mgCdL+agmSYaLF4LUG4vMCLzhBO8YtS0gPpH1FGvbgAw==}
@@ -3998,6 +4008,9 @@ packages:
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
+
+  '@types/luxon@3.7.6':
+    resolution: {integrity: sha512-6KSjliQAXK8ZLgFQO4B7iE4Rpf/B3rItzCFuXezBY/XIAGxOdLd7vRNK9/StRPwiS/yJsVbB7HKpW46B8tcEuQ==}
 
   '@types/mdast@3.0.15':
     resolution: {integrity: sha512-LnwD+mUEfxWMa1QpDraczIn6k0Ee3SMicuYSSzS6ZYl2gKS09EClnJYGd8Du6rfc5r/GZEk5o1mRb8TaTj03sQ==}
@@ -10243,13 +10256,24 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.1
 
-  '@nodevu/core@1.1.0':
+  '@nodevu/core@3.1.0':
     dependencies:
-      '@nodevu/parsefiles': 0.0.3
+      '@nodevu/fetchindex': 3.1.0
+      '@nodevu/opt': 3.1.0
+      '@nodevu/parsefiles': 3.1.0
+      '@types/luxon': 3.7.6
       luxon: 3.6.1
       semver: 7.8.6
 
-  '@nodevu/parsefiles@0.0.3': {}
+  '@nodevu/fetchindex@3.1.0': {}
+
+  '@nodevu/opt@3.1.0':
+    dependencies:
+      '@nodevu/fetchindex': 3.1.0
+      '@types/luxon': 3.7.6
+      luxon: 3.6.1
+
+  '@nodevu/parsefiles@3.1.0': {}
 
   '@npmcli/config@8.3.4':
     dependencies:
@@ -11846,6 +11870,8 @@ snapshots:
   '@types/is-empty@1.2.3': {}
 
   '@types/json-schema@7.0.15': {}
+
+  '@types/luxon@3.7.6': {}
 
   '@types/mdast@3.0.15':
     dependencies:
