@@ -23,6 +23,16 @@
     @apply bg-neutral-100
       dark:bg-neutral-900;
   }
+
+  /* The API docs render this without JavaScript. While open, the summary covers
+     the page, so that a click outside of the menu lands on it and closes it */
+  details[open] > &::before {
+    @apply fixed
+      inset-0
+      z-40
+      cursor-default
+      content-[''];
+  }
 }
 
 .dropdownContentWrapper {
