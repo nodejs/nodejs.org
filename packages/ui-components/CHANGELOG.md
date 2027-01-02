@@ -1,5 +1,25 @@
 # @node-core/ui-components
 
+## 1.10.0
+
+### Minor Changes
+
+- [#9438](https://github.com/nodejs/nodejs.org/pull/9438) [`e26ab48`](https://github.com/nodejs/nodejs.org/commit/e26ab48e0cae16f31a8819d52fc14693f7e35182) Thanks [@avivkeller](https://github.com/avivkeller)! - `MetaBar` highlights the section being read in its table of contents, in browsers that support `:target-current`.
+
+- [#9429](https://github.com/nodejs/nodejs.org/pull/9429) [`0662c90`](https://github.com/nodejs/nodejs.org/commit/0662c900dd87de43bc61035d1596407b5a967cb0) Thanks [@priyanshurav](https://github.com/priyanshurav)! - Add `openShortcutLabel` prop to `SearchBox`. The shortcut badge is now hidden unless a label is passed.
+
+### Patch Changes
+
+- [#9439](https://github.com/nodejs/nodejs.org/pull/9439) [`118508a`](https://github.com/nodejs/nodejs.org/commit/118508ac5d473e61d1ceea929eee8e4c100c236b) Thanks [@tobiager](https://github.com/tobiager)! - `ChangeHistory` closes when clicking outside of it.
+
+- [#9411](https://github.com/nodejs/nodejs.org/pull/9411) [`0a4bf26`](https://github.com/nodejs/nodejs.org/commit/0a4bf266f88b4292c16057b19dbc95ffd8e2f80c) Thanks [@bmuenzenmeyer](https://github.com/bmuenzenmeyer)! - Selective rollback of beta docs in nav
+
+- [#9437](https://github.com/nodejs/nodejs.org/pull/9437) [`1de06d8`](https://github.com/nodejs/nodejs.org/commit/1de06d84a76f74f79b27fd835301e570240b7def) Thanks [@moshams272](https://github.com/moshams272)! - Use 1-based tab anchor IDs in `CodeTabsWithHash` to match the tab labels.
+
+- [#9416](https://github.com/nodejs/nodejs.org/pull/9416) [`3a8ac20`](https://github.com/nodejs/nodejs.org/commit/3a8ac2013b1f7a3808aacde5220171ed76bd52b9) Thanks [@sel-hamr](https://github.com/sel-hamr)! - `TableOfContents` renders nothing when no heading falls within its depth range, instead of an "On this page" disclosure that opens onto an empty panel.
+
+- [#9438](https://github.com/nodejs/nodejs.org/pull/9438) [`e26ab48`](https://github.com/nodejs/nodejs.org/commit/e26ab48e0cae16f31a8819d52fc14693f7e35182) Thanks [@avivkeller](https://github.com/avivkeller)! - `[data-tooltip]` tooltips are no longer clipped by scrolling containers, and stay inside the viewport.
+
 ## 1.9.0
 
 ### Minor Changes
